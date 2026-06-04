@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership — CastIreland</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #061210;
+      --bg-surface: #0b1c14;
+      --bg-card: #0f2018;
+      --bg-card-hover: #142a22;
+      --green-primary: #2E8B57;
+      --green-bright: #3CB371;
+      --gold: #C8952A;
+      --gold-light: #E8B040;
+      --text-primary: #F0EDE8;
+      --text-secondary: #8CAE98;
+      --text-muted: #4D7060;
+      --border: rgba(46,139,87,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(6,18,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--green-primary); background: rgba(46,139,87,0.08); }
+
+    .btn-gold-nav {
+      background: var(--gold);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-gold-nav:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 40vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 48px;
+      background: radial-gradient(ellipse at 50% 40%, #0f2a18 0%, #061210 75%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner { max-width: 680px; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    /* Billing toggle */
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 6px 6px 6px 18px;
+    }
+
+    .billing-label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .billing-label.active { color: var(--text-primary); font-weight: 600; }
+
+    .toggle-track {
+      width: 48px;
+      height: 26px;
+      border-radius: 13px;
+      background: var(--green-primary);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: left 0.2s;
+    }
+
+    .toggle-track.annual .toggle-thumb { left: 25px; }
+
+    .save-badge {
+      background: rgba(200,149,42,0.18);
+      border: 1px solid rgba(200,149,42,0.3);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    /* ── PRICING SECTION ── */
+    .pricing-section {
+      padding: 60px 40px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr 1fr;
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .plan-card:hover { border-color: rgba(46,139,87,0.4); }
+
+    .plan-card.featured {
+      background: #0e2419;
+      border-color: rgba(200,149,42,0.4);
+      box-shadow: 0 0 0 1px rgba(200,149,42,0.15), 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .plan-card.master {
+      border-color: rgba(90,50,150,0.35);
+      background: #100e1e;
+    }
+
+    .plan-card.master:hover { border-color: rgba(130,80,200,0.5); }
+
+    /* Popular ribbon */
+    .popular-ribbon {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 0 0 10px 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .badge-free { background: rgba(46,139,87,0.15); border: 1px solid rgba(46,139,87,0.3); color: var(--green-bright); }
+    .badge-popular { background: rgba(200,149,42,0.15); border: 1px solid rgba(200,149,42,0.35); color: var(--gold-light); }
+    .badge-master { background: rgba(130,80,200,0.15); border: 1px solid rgba(130,80,200,0.3); color: #b39ddb; }
+
+    .plan-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .plan-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .plan-price-block { margin-bottom: 20px; }
+
+    .plan-price-annual, .plan-price-monthly {
+      transition: opacity 0.2s;
+    }
+
+    .plan-price-annual.hidden, .plan-price-monthly.hidden { display: none; }
+
+    .price-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .price-main span { font-size: 1.1rem; font-weight: 400; color: var(--text-muted); }
+
+    .price-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .price-sub.gold { color: var(--gold-light); }
+
+    /* Feature list */
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+    }
+
+    .feature-icon { flex-shrink: 0; font-size: 0.85rem; margin-top: 1px; }
+    .feature-text { color: var(--text-secondary); }
+    .feature-text strong { color: var(--text-primary); }
+    .feature-unavail { color: var(--text-muted); }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* Plan buttons */
+    .btn-plan-free {
+      display: block;
+      text-align: center;
+      background: transparent;
+      border: 2px solid var(--green-primary);
+      color: var(--green-bright);
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-plan-free:hover { background: rgba(46,139,87,0.12); }
+
+    .btn-plan-popular {
+      display: block;
+      text-align: center;
+      background: var(--gold);
+      border: none;
+      color: #fff;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-plan-popular:hover { background: var(--gold-light); }
+
+    .btn-plan-master {
+      display: block;
+      text-align: center;
+      background: transparent;
+      border: 2px solid rgba(130,80,200,0.5);
+      color: #b39ddb;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-plan-master:hover { background: rgba(130,80,200,0.08); border-color: rgba(130,80,200,0.7); }
+
+    /* ── COMPARISON TABLE ── */
+    .compare-section {
+      padding: 60px 40px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .compare-table-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .compare-table th {
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .compare-table th:first-child { text-align: left; color: var(--text-muted); }
+    .compare-table th.th-free { color: var(--green-bright); }
+    .compare-table th.th-angler { color: var(--gold-light); }
+    .compare-table th.th-master { color: #b39ddb; }
+
+    .compare-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(46,139,87,0.08);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .compare-table td:first-child {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .compare-table td:not(:first-child) {
+      text-align: center;
+    }
+
+    .compare-table tr:hover td { background: rgba(46,139,87,0.03); }
+
+    .check-yes { color: var(--green-bright); font-size: 1rem; }
+    .check-no { color: var(--text-muted); font-size: 1rem; }
+    .check-bold { color: var(--gold-light); font-weight: 700; }
+
+    /* Category row */
+    .compare-table tr.cat-row td {
+      background: rgba(46,139,87,0.05);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      padding: 60px 40px;
+    }
+
+    .faq-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background 0.2s;
+    }
+
+    .faq-question:hover { background: var(--bg-card-hover); }
+
+    .faq-chevron {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.2s;
+      padding: 0 24px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 24px 20px;
+    }
+
+    .faq-answer p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      padding: 72px 40px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .final-cta p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 28px; }
+
+    .btn-cta-big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green-primary);
+      color: #fff;
+      padding: 15px 36px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-cta-big:hover { background: var(--green-bright); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-base);
+      border-top: 1px solid var(--border);
+      padding: 56px 40px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      max-width: 220px;
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .social-icon:hover { background: var(--bg-card-hover); border-color: rgba(46,139,87,0.35); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--text-secondary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .pricing-section { padding: 40px 20px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+      .compare-section { padding: 40px 20px; }
+      .faq-section { padding: 40px 20px; }
+      .final-cta { padding: 48px 20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; padding: 0 20px; }
+      footer { padding: 40px 20px 24px; }
+      .billing-toggle { flex-wrap: wrap; justify-content: center; padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo">🎣 CastIreland</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="fish-codex.html">Fish Codex</a></li>
+    <li><a href="fish-codex.html">Leaderboard</a></li>
+    <li><a href="tours.html">Tours</a></li>
+    <li><a href="membership.html" class="active">Membership</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="membership-zh.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.8rem;font-weight:600;border:1px solid rgba(46,139,87,0.3);padding:4px 10px;border-radius:12px;">中文</a>
+    <a href="#" class="btn-ghost">Login</a>
+    <a href="#" class="btn-gold-nav">Join Free</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Choose Your Membership</h1>
+    <p class="hero-sub">Join Ireland's fastest-growing fishing community. Start free, upgrade anytime.</p>
+    <div class="billing-toggle" id="billingToggle">
+      <span class="billing-label" id="label-monthly">Monthly</span>
+      <div class="toggle-track annual" id="toggleTrack" onclick="toggleBilling()">
+        <div class="toggle-thumb"></div>
+      </div>
+      <span class="billing-label active" id="label-annual">Annual</span>
+      <span class="save-badge">Save 17%</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRICING CARDS ── -->
+<section class="pricing-section">
+  <div class="pricing-grid">
+
+    <!-- FREE PLAN -->
+    <div class="plan-card">
+      <div class="plan-badge badge-free">🌿 Explorer</div>
+      <div class="plan-name">Explorer</div>
+      <div class="plan-desc">Perfect for getting started</div>
+      <div class="plan-price-block">
+        <div class="plan-price-annual">
+          <div class="price-main">€0 <span>/ forever</span></div>
+          <div class="price-sub">Always free, no credit card</div>
+        </div>
+        <div class="plan-price-monthly hidden">
+          <div class="price-main">€0 <span>/ forever</span></div>
+          <div class="price-sub">Always free, no credit card</div>
+        </div>
+      </div>
+      <hr class="divider" />
+      <ul class="feature-list">
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Fish species database <strong>(basic)</strong></span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">10 catch logs per month</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Location map <strong>(limited)</strong></span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Tour browsing</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">❌</span>
+          <span class="feature-unavail">Fish Codex system</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">❌</span>
+          <span class="feature-unavail">Achievements &amp; XP</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">❌</span>
+          <span class="feature-unavail">Leaderboard participation</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">❌</span>
+          <span class="feature-unavail">Advanced analytics</span>
+        </li>
+      </ul>
+      <a href="#" class="btn-plan-free">Start Free</a>
+    </div>
+
+    <!-- ANGLER PLAN (FEATURED) -->
+    <div class="plan-card featured">
+      <div class="popular-ribbon">Most Popular</div>
+      <div style="margin-top:12px;"></div>
+      <div class="plan-badge badge-popular">🏅 Angler</div>
+      <div class="plan-name">Angler</div>
+      <div class="plan-desc">The complete angling experience</div>
+      <div class="plan-price-block">
+        <div class="plan-price-annual" id="angler-annual">
+          <div class="price-main">€45 <span>/ year</span></div>
+          <div class="price-sub gold">€3.75 per month · billed annually</div>
+        </div>
+        <div class="plan-price-monthly hidden" id="angler-monthly">
+          <div class="price-main">€5 <span>/ month</span></div>
+          <div class="price-sub">Billed monthly · cancel anytime</div>
+        </div>
+      </div>
+      <hr class="divider" />
+      <ul class="feature-list">
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Everything in Explorer</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text"><strong>Full Fish Codex</strong> (135 species)</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text"><strong>Achievements &amp; XP system</strong></span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text"><strong>Leaderboard participation</strong></span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Unlimited catch logs</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Full location map</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Ad-free experience</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">❌</span>
+          <span class="feature-unavail">Advanced analytics</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">❌</span>
+          <span class="feature-unavail">Offline maps</span>
+        </li>
+      </ul>
+      <a href="#" class="btn-plan-popular">Get Started</a>
+    </div>
+
+    <!-- MASTER PLAN -->
+    <div class="plan-card master">
+      <div class="plan-badge badge-master">👑 Master</div>
+      <div class="plan-name">Master Angler</div>
+      <div class="plan-desc">For the dedicated angler</div>
+      <div class="plan-price-block">
+        <div class="plan-price-annual" id="master-annual">
+          <div class="price-main">€99 <span>/ year</span></div>
+          <div class="price-sub" style="color:#b39ddb;">€8.25 per month · billed annually</div>
+        </div>
+        <div class="plan-price-monthly hidden" id="master-monthly">
+          <div class="price-main">€10 <span>/ month</span></div>
+          <div class="price-sub">Billed monthly · cancel anytime</div>
+        </div>
+      </div>
+      <hr class="divider" />
+      <ul class="feature-list">
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Everything in Angler</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text"><strong>Advanced analytics</strong> dashboard</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text"><strong>Offline map</strong> download</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Priority tour booking <strong>(7-day early access)</strong></span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Exclusive badge frames &amp; titles</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Multi-club management</span>
+        </li>
+        <li class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span class="feature-text">Monthly fishing insight report</span>
+        </li>
+      </ul>
+      <a href="#" class="btn-plan-master">Go Premium</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── COMPARISON TABLE ── -->
+<section class="compare-section">
+  <div class="section-title">Full Feature Comparison</div>
+  <p class="section-sub">Everything you need to know, side by side</p>
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:38%;">Feature</th>
+          <th class="th-free">Explorer</th>
+          <th class="th-angler">Angler</th>
+          <th class="th-master">Master</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat-row">
+          <td colspan="4">Core Features</td>
+        </tr>
+        <tr>
+          <td>Catch logs</td>
+          <td>10 / month</td>
+          <td>Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <td>Species database</td>
+          <td>Basic</td>
+          <td>Full</td>
+          <td>Full</td>
+        </tr>
+        <tr>
+          <td>Location map</td>
+          <td>Limited</td>
+          <td>Full</td>
+          <td class="check-bold">Full + Offline</td>
+        </tr>
+        <tr>
+          <td>Fishing tours</td>
+          <td>View only</td>
+          <td>View + Inquire</td>
+          <td class="check-bold">Early Access</td>
+        </tr>
+        <tr class="cat-row">
+          <td colspan="4">Gamification</td>
+        </tr>
+        <tr>
+          <td>Fish Codex</td>
+          <td><span class="check-no">✗</span></td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Achievements</td>
+          <td><span class="check-no">✗</span></td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>XP &amp; Levels</td>
+          <td><span class="check-no">✗</span></td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Leaderboard</td>
+          <td>View only</td>
+          <td><span class="check-yes">✓</span></td>
+          <td><span class="check-yes">✓</span></td>
+        </tr>
+        <tr class="cat-row">
+          <td colspan="4">Analytics &amp; Premium</td>
+        </tr>
+        <tr>
+          <td>Analytics</td>
+          <td><span class="check-no">✗</span></td>
+          <td>Basic</td>
+          <td class="check-bold">Advanced</td>
+        </tr>
+        <tr>
+          <td>Club management</td>
+          <td>1 club</td>
+          <td>1 club</td>
+          <td class="check-bold">Multi-club</td>
+        </tr>
+        <tr>
+          <td>Ad experience</td>
+          <td>Ads shown</td>
+          <td>Ad-free</td>
+          <td>Ad-free</td>
+        </tr>
+        <tr>
+          <td>Exclusive titles</td>
+          <td><span class="check-no">✗</span></td>
+          <td><span class="check-no">✗</span></td>
+          <td><span class="check-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Priority support</td>
+          <td><span class="check-no">✗</span></td>
+          <td><span class="check-no">✗</span></td>
+          <td><span class="check-yes">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="section-title" style="margin-bottom:8px;">Frequently Asked Questions</div>
+    <p class="section-sub" style="margin-bottom:32px;">Everything you need to know about CastIreland membership</p>
+
+    <div class="faq-item" id="faq-1">
+      <button class="faq-question" onclick="toggleFaq('faq-1')">
+        Can I fish in Ireland without a licence?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>It depends on the species and location. Sea angling from the shore or a boat requires no licence for most species. However, freshwater fishing for salmon and sea trout requires an annual state fishing licence from Inland Fisheries Ireland. Brown trout and coarse fishing typically require a local permit from the riparian owner or club. CastIreland provides licensing guidance for every species in the codex.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" id="faq-2">
+      <button class="faq-question" onclick="toggleFaq('faq-2')">
+        How does the Fish Codex work?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>When you log a catch, you select the species, enter the weight and location, and optionally add a photo. If it's a new species for you, it's automatically unlocked in your personal Fish Codex. Hitting the specimen weight threshold awards bonus XP and a Specimen badge. Your codex tracks every species you've ever caught, building a permanent record of your angling journey across Ireland's 135 recognised species.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" id="faq-3">
+      <button class="faq-question" onclick="toggleFaq('faq-3')">
+        Can I cancel my membership anytime?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, you can cancel your Angler or Master Angler subscription at any time from your account settings. If you cancel an annual plan, you retain access until the end of your paid period — there are no partial refunds, but you won't be charged again. Your catch history and unlocked codex entries are always preserved, even on the free tier.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" id="faq-4">
+      <button class="faq-question" onclick="toggleFaq('faq-4')">
+        Is there a club or group discount?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes! Groups of 10 or more members receive a 25% discount on Angler plans and 20% on Master Angler plans. Fishing clubs can also create a shared club page, manage members, and access group leaderboards. Contact us at clubs@castireland.ie with your club details and we'll set everything up within 48 hours.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <h2>Still not sure? Start free — no credit card needed.</h2>
+  <p>Explore the platform risk-free. Upgrade whenever you're ready.</p>
+  <a href="#" class="btn-cta-big">Create Free Account</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.2rem;">🎣 CastIreland</a>
+      <p>Ireland's premier fishing community. Connecting anglers with the best waters, species, and experiences across the island.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon">📘</a>
+        <a href="#" class="social-icon">📸</a>
+        <a href="#" class="social-icon">🐦</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="fish-codex.html">Fish Codex</a></li>
+        <li><a href="fish-codex.html">Leaderboard</a></li>
+        <li><a href="index.html">Fishing Tours</a></li>
+        <li><a href="#">Hotspot Map</a></li>
+        <li><a href="#">Species Database</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Community</div>
+      <ul class="footer-links">
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Catch Reports</a></li>
+        <li><a href="#">Challenges</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="#">Clubs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Help Centre</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Licensing Info</a></li>
+        <li><a href="#">Conservation</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 CastIreland · All rights reserved</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Billing toggle — default: Annual
+  let isAnnual = true;
+
+  function toggleBilling() {
+    isAnnual = !isAnnual;
+    const track = document.getElementById('toggleTrack');
+    const labelMonthly = document.getElementById('label-monthly');
+    const labelAnnual = document.getElementById('label-annual');
+
+    if (isAnnual) {
+      track.classList.add('annual');
+      labelAnnual.classList.add('active');
+      labelMonthly.classList.remove('active');
+    } else {
+      track.classList.remove('annual');
+      labelMonthly.classList.add('active');
+      labelAnnual.classList.remove('active');
+    }
+
+    // Toggle all price blocks
+    document.querySelectorAll('.plan-price-annual').forEach(el => {
+      el.classList.toggle('hidden', !isAnnual);
+    });
+    document.querySelectorAll('.plan-price-monthly').forEach(el => {
+      el.classList.toggle('hidden', isAnnual);
+    });
+  }
+
+  // FAQ accordion
+  function toggleFaq(id) {
+    const item = document.getElementById(id);
+    const wasOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+
+    // Toggle clicked
+    if (!wasOpen) {
+      item.classList.add('open');
+    }
+  }
+
+  // Open first FAQ by default
+  // (none open by default — user clicks to reveal)
+</script>
+
+</body>
+</html>

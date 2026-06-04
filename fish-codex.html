@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fish Codex — CastIreland</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #061210;
+      --bg-surface: #0b1c14;
+      --bg-card: #0f2018;
+      --bg-card-hover: #142a22;
+      --green-primary: #2E8B57;
+      --green-bright: #3CB371;
+      --gold: #C8952A;
+      --gold-light: #E8B040;
+      --text-primary: #F0EDE8;
+      --text-secondary: #8CAE98;
+      --text-muted: #4D7060;
+      --border: rgba(46,139,87,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(6,18,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--green-primary); background: rgba(46,139,87,0.08); }
+
+    .btn-gold {
+      background: var(--gold);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px;
+    }
+
+    .status-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-bright));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      border: 2px solid rgba(46,139,87,0.4);
+    }
+
+    .user-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .user-level {
+      font-size: 0.82rem;
+      color: var(--green-bright);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .progress-area { text-align: center; }
+
+    .progress-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .progress-big span { color: var(--text-muted); font-size: 1.6rem; }
+
+    .progress-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-wrap {
+      width: 280px;
+      height: 8px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-primary), var(--green-bright));
+      border-radius: 4px;
+      transition: width 0.8s ease;
+    }
+
+    .status-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+    }
+
+    .stat-pill-icon { font-size: 1rem; }
+    .stat-pill-val { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+    .stat-pill-key { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── FILTER TABS ── */
+    .filter-bar {
+      background: var(--bg-base);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+    }
+
+    .filter-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: none;
+    }
+
+    .filter-inner::-webkit-scrollbar { display: none; }
+
+    .filter-tab {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .filter-tab:hover { border-color: rgba(46,139,87,0.35); color: var(--text-primary); background: rgba(46,139,87,0.05); }
+
+    .filter-tab.active {
+      background: var(--green-primary);
+      border-color: var(--green-primary);
+      color: #fff;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 40px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ── CODEX GRID ── */
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    /* Fish card - unlocked */
+    .fish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .fish-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+
+    .fish-card.unlocked { border-color: rgba(46,139,87,0.28); }
+    .fish-card.unlocked:hover { border-color: rgba(46,139,87,0.55); }
+
+    .fish-card.specimen {
+      background: rgba(200,149,42,0.05);
+      border-color: rgba(200,149,42,0.25);
+    }
+
+    .fish-card.specimen:hover {
+      background: rgba(200,149,42,0.1);
+      border-color: rgba(200,149,42,0.45);
+    }
+
+    .fish-card.rare {
+      background: rgba(46,139,87,0.06);
+      border-color: rgba(46,139,87,0.28);
+    }
+
+    .fish-card.locked {
+      border-color: rgba(255,255,255,0.05);
+      cursor: default;
+    }
+
+    .fish-card.locked:hover { transform: none; background: var(--bg-card); }
+
+    .unlock-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .fish-emoji {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .fish-emoji.locked-emoji {
+      filter: grayscale(1) blur(3px) opacity(0.25);
+    }
+
+    .fish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .fish-name.locked-name { color: var(--text-muted); font-style: italic; }
+
+    .fish-best {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .fish-best.locked-sub { color: var(--text-muted); font-size: 0.75rem; }
+
+    .fish-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .badge-specimen {
+      background: rgba(200,149,42,0.18);
+      border: 1px solid rgba(200,149,42,0.35);
+      color: var(--gold-light);
+    }
+
+    .badge-rare {
+      background: rgba(46,139,87,0.15);
+      border: 1px solid rgba(46,139,87,0.3);
+      color: var(--green-bright);
+    }
+
+    .badge-release {
+      background: rgba(41,128,185,0.12);
+      border: 1px solid rgba(41,128,185,0.25);
+      color: #5dade2;
+    }
+
+    .lock-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.8rem;
+      opacity: 0.3;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .sidebar-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Achievement cards */
+    .achievement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .achievement-item:last-of-type { border-bottom: none; }
+
+    .achievement-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(200,149,42,0.12);
+      border: 1px solid rgba(200,149,42,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .achievement-icon.sea { background: rgba(41,128,185,0.12); border-color: rgba(41,128,185,0.25); }
+    .achievement-icon.first { background: rgba(46,139,87,0.12); border-color: rgba(46,139,87,0.25); }
+
+    .ach-name { font-weight: 600; font-size: 0.87rem; color: var(--text-primary); }
+    .ach-desc { font-size: 0.78rem; color: var(--text-secondary); margin: 2px 0; }
+    .ach-meta { display: flex; align-items: center; justify-content: space-between; }
+
+    .ach-xp {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green-bright);
+      background: rgba(46,139,87,0.1);
+      border: 1px solid rgba(46,139,87,0.2);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .ach-time { font-size: 0.73rem; color: var(--text-muted); }
+
+    .more-achievements {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .more-achievements a { color: var(--green-bright); text-decoration: none; font-weight: 600; }
+    .more-achievements a:hover { color: var(--text-primary); }
+
+    /* XP Progress */
+    .xp-progress {
+      margin-top: 4px;
+    }
+
+    .xp-levels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .xp-lvl-current {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green-bright);
+    }
+
+    .xp-lvl-next {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .xp-bar-wrap {
+      height: 8px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-primary), var(--green-bright));
+      border-radius: 4px;
+    }
+
+    .xp-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-base);
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--text-secondary); }
+
+    /* ── HIDDEN CLASS ── */
+    .fish-card.hidden { display: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .status-bar { padding: 20px; }
+      .status-inner { grid-template-columns: 1fr; gap: 16px; }
+      .status-stats { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+      .filter-bar { padding: 0 20px; }
+      .main-content { padding: 20px; grid-template-columns: 1fr; }
+      .codex-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo">🎣 CastIreland</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="fish-codex.html" class="active">Fish Codex</a></li>
+    <li><a href="fish-codex.html">Leaderboard</a></li>
+    <li><a href="tours.html">Tours</a></li>
+    <li><a href="membership.html">Membership</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="fish-codex-zh.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.8rem;font-weight:600;border:1px solid rgba(46,139,87,0.3);padding:4px 10px;border-radius:12px;">中文</a>
+    <a href="#" class="btn-ghost">Login</a>
+    <a href="membership.html" class="btn-gold">Join Free</a>
+  </div>
+</nav>
+
+<!-- ── STATUS BAR ── -->
+<div class="status-bar">
+  <div class="status-inner">
+    <div class="user-info">
+      <div class="user-avatar">SM</div>
+      <div>
+        <div class="user-name">@SeánMcBride</div>
+        <div class="user-level">Level 12 — Master Angler</div>
+      </div>
+    </div>
+    <div class="progress-area">
+      <div class="progress-big">47 <span>/ 135</span></div>
+      <div class="progress-label">Species Collected</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width: 34.8%;"></div>
+      </div>
+    </div>
+    <div class="status-stats">
+      <div class="stat-pill">
+        <span class="stat-pill-icon">⚡</span>
+        <span class="stat-pill-val">3,420</span>
+        <span class="stat-pill-key">XP</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-pill-icon">🏅</span>
+        <span class="stat-pill-val">8</span>
+        <span class="stat-pill-key">Achievements</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FILTER TABS ── -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-tab active" data-filter="all">All Species</button>
+    <button class="filter-tab" data-filter="freshwater">🏞️ Freshwater</button>
+    <button class="filter-tab" data-filter="saltwater">🌊 Saltwater</button>
+    <button class="filter-tab" data-filter="migratory">🔄 Migratory</button>
+    <button class="filter-tab" data-filter="specimen">🏆 Specimen Eligible</button>
+    <button class="filter-tab" data-filter="locked">🔒 Locked Only</button>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main-content">
+
+  <!-- CODEX GRID -->
+  <div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <div>
+        <div style="font-size:0.9rem;font-weight:600;color:var(--text-primary);">Showing <span id="count-display">20</span> species</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">12 unlocked · 8 locked · 88 yet to discover</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted);padding:6px 12px;border-radius:6px;font-size:0.8rem;cursor:pointer;">Sort by Name</button>
+        <button style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted);padding:6px 12px;border-radius:6px;font-size:0.8rem;cursor:pointer;">Sort by Weight</button>
+      </div>
+    </div>
+
+    <div class="codex-grid" id="codex-grid">
+
+      <!-- 1. Atlantic Salmon - UNLOCKED SPECIMEN -->
+      <div class="fish-card unlocked specimen" data-type="migratory specimen freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">Atlantic Salmon</div>
+        <div class="fish-best">Best: 8.4 kg</div>
+        <div><span class="fish-badge badge-specimen">🏆 Specimen</span></div>
+      </div>
+
+      <!-- 2. Brown Trout - UNLOCKED SPECIMEN -->
+      <div class="fish-card unlocked specimen" data-type="freshwater specimen">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐠</span>
+        <div class="fish-name">Brown Trout</div>
+        <div class="fish-best">Best: 3.2 kg</div>
+        <div><span class="fish-badge badge-specimen">🏆 Specimen</span></div>
+      </div>
+
+      <!-- 3. Blue Shark - UNLOCKED RARE -->
+      <div class="fish-card unlocked rare" data-type="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🦈</span>
+        <div class="fish-name">Blue Shark</div>
+        <div class="fish-best">Best: 32.1 kg</div>
+        <div><span class="fish-badge badge-rare">🌟 Rare</span></div>
+      </div>
+
+      <!-- 4. Pike - UNLOCKED SPECIMEN -->
+      <div class="fish-card unlocked specimen" data-type="freshwater specimen">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐡</span>
+        <div class="fish-name">Pike</div>
+        <div class="fish-best">Best: 12.7 kg</div>
+        <div><span class="fish-badge badge-specimen">🏆 Specimen</span></div>
+      </div>
+
+      <!-- 5. Sea Bass - UNLOCKED RELEASE -->
+      <div class="fish-card unlocked" data-type="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">Sea Bass</div>
+        <div class="fish-best">Best: 4.2 kg</div>
+        <div><span class="fish-badge badge-release">↩ Catch & Release</span></div>
+      </div>
+
+      <!-- 6. Pollock -->
+      <div class="fish-card unlocked" data-type="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">Pollock</div>
+        <div class="fish-best">Best: 5.8 kg</div>
+      </div>
+
+      <!-- 7. Sea Trout -->
+      <div class="fish-card unlocked" data-type="saltwater migratory">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐠</span>
+        <div class="fish-name">Sea Trout</div>
+        <div class="fish-best">Best: 2.1 kg</div>
+      </div>
+
+      <!-- 8. Conger Eel -->
+      <div class="fish-card unlocked" data-type="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🦑</span>
+        <div class="fish-name">Conger Eel</div>
+        <div class="fish-best">Best: 15.4 kg</div>
+      </div>
+
+      <!-- 9. Mackerel -->
+      <div class="fish-card unlocked" data-type="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">Mackerel</div>
+        <div class="fish-best">Best: 0.8 kg</div>
+      </div>
+
+      <!-- 10. Perch -->
+      <div class="fish-card unlocked" data-type="freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐡</span>
+        <div class="fish-name">Perch</div>
+        <div class="fish-best">Best: 1.2 kg</div>
+      </div>
+
+      <!-- 11. Bream -->
+      <div class="fish-card unlocked" data-type="freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">Bream</div>
+        <div class="fish-best">Best: 3.6 kg</div>
+      </div>
+
+      <!-- 12. Rudd -->
+      <div class="fish-card unlocked" data-type="freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐠</span>
+        <div class="fish-name">Rudd</div>
+        <div class="fish-best">Best: 0.9 kg</div>
+      </div>
+
+      <!-- 13. LOCKED - Arctic Char -->
+      <div class="fish-card locked" data-type="freshwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🐟</span>
+        <div class="fish-name locked-name">Arctic Char</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+      <!-- 14. LOCKED - Tope Shark -->
+      <div class="fish-card locked" data-type="saltwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🦈</span>
+        <div class="fish-name locked-name">Tope Shark</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+      <!-- 15. LOCKED - Turbot -->
+      <div class="fish-card locked" data-type="saltwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🐠</span>
+        <div class="fish-name locked-name">???</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+      <!-- 16. LOCKED - Monkfish -->
+      <div class="fish-card locked" data-type="saltwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🐡</span>
+        <div class="fish-name locked-name">???</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+      <!-- 17. LOCKED - Cod -->
+      <div class="fish-card locked" data-type="saltwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🐟</span>
+        <div class="fish-name locked-name">Cod</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+      <!-- 18. LOCKED - Common Carp -->
+      <div class="fish-card locked" data-type="freshwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🐟</span>
+        <div class="fish-name locked-name">???</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+      <!-- 19. LOCKED - Pollan -->
+      <div class="fish-card locked" data-type="freshwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🐠</span>
+        <div class="fish-name locked-name">???</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+      <!-- 20. LOCKED - Ling -->
+      <div class="fish-card locked" data-type="saltwater">
+        <span class="lock-icon">🔒</span>
+        <span class="fish-emoji locked-emoji">🦑</span>
+        <div class="fish-name locked-name">Ling</div>
+        <div class="fish-best locked-sub">Not yet caught</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Achievements -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">🏅 Recent Achievements</div>
+
+      <div class="achievement-item">
+        <div class="achievement-icon">🏆</div>
+        <div>
+          <div class="ach-name">Trophy Hunter</div>
+          <div class="ach-desc">Caught 3 specimen-weight fish</div>
+          <div class="ach-meta">
+            <span class="ach-xp">+200 XP</span>
+            <span class="ach-time">2 days ago</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievement-item">
+        <div class="achievement-icon sea">🌊</div>
+        <div>
+          <div class="ach-name">Sea Fisher</div>
+          <div class="ach-desc">Caught 5 different sea species</div>
+          <div class="ach-meta">
+            <span class="ach-xp">+150 XP</span>
+            <span class="ach-time">5 days ago</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievement-item">
+        <div class="achievement-icon first">🎣</div>
+        <div>
+          <div class="ach-name">First Cast</div>
+          <div class="ach-desc">Logged your first catch</div>
+          <div class="ach-meta">
+            <span class="ach-xp">+50 XP</span>
+            <span class="ach-time">14 days ago</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="more-achievements">
+        3 more achievements to unlock · <a href="#">View All</a>
+      </div>
+    </div>
+
+    <!-- XP Progress -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">⚡ Level Progress</div>
+      <div class="xp-progress">
+        <div class="xp-levels">
+          <span class="xp-lvl-current">Level 12</span>
+          <span class="xp-lvl-next">→ Level 13</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-fill" style="width:85.5%;"></div>
+        </div>
+        <div class="xp-numbers">
+          <span>3,420 XP</span>
+          <span>4,000 XP</span>
+        </div>
+        <div style="text-align:center;margin-top:12px;font-size:0.8rem;color:var(--text-muted);">580 XP to next level</div>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">📊 Your Stats</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Total Catches</span>
+          <span style="font-weight:700;color:var(--text-primary);">142</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Heaviest Catch</span>
+          <span style="font-weight:700;color:var(--text-primary);">32.1 kg</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Specimen Fish</span>
+          <span style="font-weight:700;color:var(--gold-light);">3</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:0.85rem;color:var(--text-secondary);">Rare Species</span>
+          <span style="font-weight:700;color:var(--green-bright);">1</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;">
+          <span style="font-size:0.85rem;color:var(--text-secondary);">National Rank</span>
+          <span style="font-weight:700;color:var(--text-primary);">#1</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-bottom">
+    <p>© 2026 CastIreland · Ireland's premier fishing community</p>
+    <div class="footer-bottom-links">
+      <a href="index.html">Home</a>
+      <a href="membership.html">Membership</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Filter tab logic
+  const tabs = document.querySelectorAll('.filter-tab');
+  const cards = document.querySelectorAll('.fish-card');
+  const countDisplay = document.getElementById('count-display');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Update active tab
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.dataset.filter;
+      let visible = 0;
+
+      cards.forEach(card => {
+        const types = card.dataset.type || '';
+        let show = false;
+
+        if (filter === 'all') {
+          show = true;
+        } else if (filter === 'locked') {
+          show = card.classList.contains('locked');
+        } else if (filter === 'specimen') {
+          show = card.classList.contains('specimen');
+        } else {
+          // freshwater, saltwater, migratory
+          show = types.includes(filter);
+        }
+
+        if (show) {
+          card.classList.remove('hidden');
+          visible++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      countDisplay.textContent = visible;
+    });
+  });
+</script>
+
+</body>
+</html>

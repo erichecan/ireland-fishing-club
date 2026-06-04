@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鱼类图鉴 — CastIreland</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #061210;
+      --bg-surface: #0b1c14;
+      --bg-card: #0f2018;
+      --bg-card-hover: #142a22;
+      --green-primary: #2E8B57;
+      --green-bright: #3CB371;
+      --gold: #C8952A;
+      --gold-light: #E8B040;
+      --text-primary: #F0EDE8;
+      --text-secondary: #8CAE98;
+      --text-muted: #4D7060;
+      --border: rgba(46,139,87,0.18);
+      --purple: #7c3aed;
+      --purple-light: #a78bfa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Noto Serif SC', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(6,18,16,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--green-primary); background: rgba(46,139,87,0.08); }
+
+    .btn-gold {
+      background: var(--gold);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px;
+    }
+
+    .status-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-bright));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      border: 2px solid rgba(46,139,87,0.4);
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .user-level {
+      font-size: 0.82rem;
+      color: var(--green-bright);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .progress-area { text-align: center; }
+
+    .progress-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .progress-big span { color: var(--text-muted); font-size: 1.6rem; }
+
+    .progress-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-wrap {
+      width: 280px;
+      height: 8px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-primary), var(--green-bright));
+      border-radius: 4px;
+      transition: width 0.8s ease;
+    }
+
+    .status-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+    }
+
+    .stat-pill-icon { font-size: 1rem; }
+    .stat-pill-val { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+    .stat-pill-key { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── FILTER TABS ── */
+    .filter-bar {
+      background: var(--bg-base);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+    }
+
+    .filter-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: none;
+    }
+
+    .filter-inner::-webkit-scrollbar { display: none; }
+
+    .filter-tab {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: 'Inter', 'Noto Serif SC', sans-serif;
+    }
+
+    .filter-tab:hover {
+      border-color: rgba(46,139,87,0.35);
+      color: var(--text-primary);
+      background: rgba(46,139,87,0.05);
+    }
+
+    .filter-tab.active {
+      background: var(--green-primary);
+      border-color: var(--green-primary);
+      color: #fff;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 40px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ── CODEX GRID HEADER ── */
+    .grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .grid-count-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .grid-count-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sort-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: 'Inter', 'Noto Serif SC', sans-serif;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .sort-btn:hover { color: var(--text-secondary); border-color: rgba(46,139,87,0.3); }
+
+    /* ── CODEX GRID ── */
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    /* Fish card base */
+    .fish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .fish-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+
+    /* Unlocked - green border */
+    .fish-card.unlocked {
+      border-color: rgba(46,139,87,0.35);
+    }
+    .fish-card.unlocked:hover { border-color: rgba(46,139,87,0.6); }
+
+    /* Specimen - gold border */
+    .fish-card.specimen {
+      background: rgba(200,149,42,0.04);
+      border-color: rgba(200,149,42,0.3);
+    }
+    .fish-card.specimen:hover {
+      background: rgba(200,149,42,0.09);
+      border-color: rgba(200,149,42,0.5);
+    }
+
+    /* Record - purple border */
+    .fish-card.record {
+      background: rgba(124,58,237,0.05);
+      border-color: rgba(124,58,237,0.3);
+    }
+    .fish-card.record:hover {
+      background: rgba(124,58,237,0.1);
+      border-color: rgba(124,58,237,0.5);
+    }
+
+    /* Locked */
+    .fish-card.locked {
+      border-color: rgba(255,255,255,0.04);
+      cursor: default;
+    }
+    .fish-card.locked:hover { transform: none; background: var(--bg-card); }
+
+    /* Locked blur overlay */
+    .fish-card.locked .fish-emoji,
+    .fish-card.locked .fish-name,
+    .fish-card.locked .fish-sub {
+      filter: blur(4px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Unlock check badge */
+    .unlock-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Lock icon */
+    .lock-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.85rem;
+      opacity: 0.35;
+    }
+
+    /* Fish emoji */
+    .fish-emoji {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    /* Fish name */
+    .fish-name {
+      font-family: 'Noto Serif SC', 'Playfair Display', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+      line-height: 1.3;
+    }
+
+    .fish-latin {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .fish-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Type tags */
+    .fish-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      margin-top: 6px;
+      margin-right: 3px;
+    }
+
+    .tag-fresh {
+      background: rgba(46,139,87,0.12);
+      border: 1px solid rgba(46,139,87,0.25);
+      color: var(--green-bright);
+    }
+
+    .tag-salt {
+      background: rgba(41,128,185,0.12);
+      border: 1px solid rgba(41,128,185,0.25);
+      color: #5dade2;
+    }
+
+    .tag-migrate {
+      background: rgba(200,149,42,0.1);
+      border: 1px solid rgba(200,149,42,0.22);
+      color: var(--gold-light);
+    }
+
+    /* Badges */
+    .fish-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .badge-specimen {
+      background: rgba(200,149,42,0.16);
+      border: 1px solid rgba(200,149,42,0.35);
+      color: var(--gold-light);
+    }
+
+    .badge-record {
+      background: rgba(124,58,237,0.14);
+      border: 1px solid rgba(124,58,237,0.32);
+      color: var(--purple-light);
+    }
+
+    /* Locked unlock hint */
+    .locked-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* Hidden for filter */
+    .fish-card.hidden { display: none; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 128px;
+    }
+
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .sidebar-card.gold-border {
+      border-color: rgba(200,149,42,0.3);
+      background: rgba(200,149,42,0.03);
+    }
+
+    .sidebar-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Achievement items */
+    .achievement-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .achievement-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .achievement-item:first-of-type { padding-top: 0; }
+
+    .achievement-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(200,149,42,0.12);
+      border: 1px solid rgba(200,149,42,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .achievement-icon.silver { background: rgba(160,160,180,0.12); border-color: rgba(160,160,180,0.25); }
+    .achievement-icon.bronze { background: rgba(180,120,60,0.12); border-color: rgba(180,120,60,0.25); }
+
+    .ach-name { font-weight: 600; font-size: 0.87rem; color: var(--text-primary); }
+    .ach-desc { font-size: 0.77rem; color: var(--text-secondary); margin: 2px 0 4px; }
+    .ach-footer { display: flex; align-items: center; justify-content: space-between; }
+
+    .ach-xp {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green-bright);
+      background: rgba(46,139,87,0.1);
+      border: 1px solid rgba(46,139,87,0.2);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .ach-done {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* XP Progress */
+    .xp-level-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .xp-level-badge {
+      background: linear-gradient(135deg, var(--green-primary), var(--green-bright));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .xp-level-info { text-align: right; }
+    .xp-level-label { font-size: 0.75rem; color: var(--text-muted); }
+    .xp-level-name { font-size: 0.85rem; font-weight: 700; color: var(--green-bright); }
+
+    .xp-bar-wrap {
+      height: 8px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-primary), var(--green-bright));
+      border-radius: 4px;
+    }
+
+    .xp-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .xp-numbers span.highlight { color: var(--text-secondary); font-weight: 600; }
+
+    /* Upgrade CTA */
+    .upgrade-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .upgrade-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .upgrade-features {
+      list-style: none;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .upgrade-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .upgrade-features li::before {
+      content: "✓";
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .btn-upgrade {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: none;
+      color: #fff;
+      padding: 10px 0;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      font-family: 'Noto Serif SC', 'Inter', sans-serif;
+    }
+
+    .btn-upgrade:hover { opacity: 0.88; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-base);
+      border-top: 1px solid var(--border);
+      padding: 32px 40px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-inner p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .sidebar { position: static; }
+      .codex-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .status-bar { padding: 20px; }
+      .status-inner { grid-template-columns: 1fr; gap: 16px; }
+      .status-stats { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+      .progress-bar-wrap { width: 100%; }
+      .filter-bar { padding: 0 20px; }
+      .codex-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 400px) {
+      .codex-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index-zh.html" class="nav-logo">🎣 CastIreland</a>
+  <ul class="nav-links">
+    <li><a href="index-zh.html">首页</a></li>
+    <li><a href="fish-codex-zh.html" class="active">鱼册</a></li>
+    <li><a href="tours-zh.html">旅行团</a></li>
+    <li><a href="membership-zh.html">会员</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="fish-codex.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.8rem;font-weight:600;border:1px solid rgba(46,139,87,0.3);padding:4px 10px;border-radius:12px;">EN</a>
+    <a href="#" class="btn-ghost">登录</a>
+    <a href="#" class="btn-gold">免费注册</a>
+  </div>
+</nav>
+
+<!-- ── STATUS BAR ── -->
+<div class="status-bar">
+  <div class="status-inner">
+    <div class="user-info">
+      <div class="user-avatar">舒</div>
+      <div>
+        <div class="user-name">@CastMaster_Shu</div>
+        <div class="user-level">等级 12 · 资深钓手</div>
+      </div>
+    </div>
+    <div class="progress-area">
+      <div class="progress-big">47 <span>/ 135</span></div>
+      <div class="progress-label">已收录鱼种</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width: 34.8%;"></div>
+      </div>
+    </div>
+    <div class="status-stats">
+      <div class="stat-pill">
+        <span class="stat-pill-icon">⚡</span>
+        <span class="stat-pill-val">3,420</span>
+        <span class="stat-pill-key">XP</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-pill-icon">🏅</span>
+        <span class="stat-pill-val">8</span>
+        <span class="stat-pill-key">项成就</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FILTER TABS ── -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-tab active" data-filter="all">全部</button>
+    <button class="filter-tab" data-filter="freshwater">🏞️ 淡水鱼</button>
+    <button class="filter-tab" data-filter="saltwater">🌊 海水鱼</button>
+    <button class="filter-tab" data-filter="migratory">🔄 洄游鱼</button>
+    <button class="filter-tab" data-filter="specimen">🏆 可纳标本</button>
+    <button class="filter-tab" data-filter="locked">🔒 仅显示未解锁</button>
+  </div>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div class="main-content">
+
+  <!-- LEFT: CODEX GRID -->
+  <div>
+    <div class="grid-header">
+      <div>
+        <div class="grid-count-label">显示 <span id="count-display">20</span> 种鱼类</div>
+        <div class="grid-count-sub">12 种已解锁 · 8 种锁定 · 88 种待发现</div>
+      </div>
+      <div class="sort-btns">
+        <button class="sort-btn">按名称排序</button>
+        <button class="sort-btn">按重量排序</button>
+      </div>
+    </div>
+
+    <div class="codex-grid" id="codexGrid">
+
+      <!-- ── UNLOCKED CARDS (普通) ── -->
+
+      <!-- 1. 大西洋鲑鱼 -->
+      <div class="fish-card unlocked" data-types="freshwater migratory specimen">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">大西洋鲑鱼</div>
+        <span class="fish-latin">Atlantic Salmon</span>
+        <div class="fish-sub">最佳：6.2 kg</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+        <span class="fish-type-tag tag-migrate">洄游</span>
+      </div>
+
+      <!-- 2. 棕鳟 -->
+      <div class="fish-card unlocked" data-types="freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐠</span>
+        <div class="fish-name">棕鳟</div>
+        <span class="fish-latin">Brown Trout</span>
+        <div class="fish-sub">最佳：2.8 kg</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+      </div>
+
+      <!-- 3. 梭子鱼 -->
+      <div class="fish-card unlocked" data-types="freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🦈</span>
+        <div class="fish-name">梭子鱼</div>
+        <span class="fish-latin">Pike</span>
+        <div class="fish-sub">最佳：9.1 kg</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+      </div>
+
+      <!-- 4. 欧洲鲈 -->
+      <div class="fish-card unlocked" data-types="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐡</span>
+        <div class="fish-name">欧洲鲈</div>
+        <span class="fish-latin">European Bass</span>
+        <div class="fish-sub">最佳：3.4 kg</div>
+        <span class="fish-type-tag tag-salt">海水</span>
+      </div>
+
+      <!-- 5. 鳕鱼 -->
+      <div class="fish-card unlocked" data-types="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">鳕鱼</div>
+        <span class="fish-latin">Cod</span>
+        <div class="fish-sub">最佳：5.7 kg</div>
+        <span class="fish-type-tag tag-salt">海水</span>
+      </div>
+
+      <!-- 6. 白鲑 -->
+      <div class="fish-card unlocked" data-types="saltwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐠</span>
+        <div class="fish-name">白鲑</div>
+        <span class="fish-latin">Pollock</span>
+        <div class="fish-sub">最佳：4.1 kg</div>
+        <span class="fish-type-tag tag-salt">海水</span>
+      </div>
+
+      <!-- 7. 河鲈 -->
+      <div class="fish-card unlocked" data-types="freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐡</span>
+        <div class="fish-name">河鲈</div>
+        <span class="fish-latin">Perch</span>
+        <div class="fish-sub">最佳：0.9 kg</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+      </div>
+
+      <!-- 8. 鲟鱼（Tench） -->
+      <div class="fish-card unlocked" data-types="freshwater">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">丁鲑（Tench）</div>
+        <span class="fish-latin">Tinca tinca</span>
+        <div class="fish-sub">最佳：1.6 kg</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+      </div>
+
+      <!-- 9. 鳗鱼 -->
+      <div class="fish-card unlocked" data-types="freshwater migratory">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🐍</span>
+        <div class="fish-name">鳗鱼</div>
+        <span class="fish-latin">Eel</span>
+        <div class="fish-sub">已钓获</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+        <span class="fish-type-tag tag-migrate">洄游</span>
+      </div>
+
+      <!-- ── SPECIMEN CARDS (金色边框) ── -->
+
+      <!-- 10. 大西洋鲑鱼·标本 -->
+      <div class="fish-card specimen" data-types="freshwater migratory specimen">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🏆</span>
+        <div class="fish-name">大西洋鲑鱼·标本</div>
+        <span class="fish-latin">Atlantic Salmon Specimen</span>
+        <div class="fish-sub">8.5 kg · 2024年6月</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+        <span class="fish-type-tag tag-migrate">洄游</span>
+        <div class="fish-badge badge-specimen">🥇 标本认证</div>
+      </div>
+
+      <!-- 11. 梭子鱼·标本 -->
+      <div class="fish-card specimen" data-types="freshwater specimen">
+        <div class="unlock-check">✓</div>
+        <span class="fish-emoji">🏆</span>
+        <div class="fish-name">梭子鱼·标本</div>
+        <span class="fish-latin">Pike Specimen</span>
+        <div class="fish-sub">12.3 kg · 2024年8月</div>
+        <span class="fish-type-tag tag-fresh">淡水</span>
+        <div class="fish-badge badge-specimen">🥇 标本认证</div>
+      </div>
+
+      <!-- ── RECORD CARD (紫色边框) ── -->
+
+      <!-- 12. 海鳟·全国记录 -->
+      <div class="fish-card record" data-types="saltwater migratory specimen">
+        <div class="unlock-check" style="background:var(--purple);">✓</div>
+        <span class="fish-emoji">👑</span>
+        <div class="fish-name">海鳟·全国纪录</div>
+        <span class="fish-latin">Sea Trout Record</span>
+        <div class="fish-sub">5.2 kg · 申农河</div>
+        <span class="fish-type-tag tag-salt">海水</span>
+        <span class="fish-type-tag tag-migrate">洄游</span>
+        <div class="fish-badge badge-record">🇮🇪 爱尔兰纪录</div>
+      </div>
+
+      <!-- ── LOCKED CARDS ── -->
+
+      <!-- 13. 锁定·深海鱼类 1 -->
+      <div class="fish-card locked" data-types="saltwater locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">??? 深海鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+      <!-- 14. 锁定·深海鱼类 2 -->
+      <div class="fish-card locked" data-types="saltwater locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🦑</span>
+        <div class="fish-name">??? 深海鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+      <!-- 15. 锁定·深海鱼类 3 -->
+      <div class="fish-card locked" data-types="saltwater locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🐬</span>
+        <div class="fish-name">??? 深海鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+      <!-- 16. 锁定·洄游鱼类 1 -->
+      <div class="fish-card locked" data-types="migratory locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">??? 洄游鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+      <!-- 17. 锁定·洄游鱼类 2 -->
+      <div class="fish-card locked" data-types="migratory locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🐠</span>
+        <div class="fish-name">??? 洄游鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+      <!-- 18. 锁定·淡水鱼类 1 -->
+      <div class="fish-card locked" data-types="freshwater locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🐟</span>
+        <div class="fish-name">??? 淡水鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+      <!-- 19. 锁定·淡水鱼类 2 -->
+      <div class="fish-card locked" data-types="freshwater locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🦈</span>
+        <div class="fish-name">??? 淡水鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+      <!-- 20. 锁定·淡水鱼类 3 -->
+      <div class="fish-card locked" data-types="freshwater locked">
+        <div class="lock-icon">🔒</div>
+        <span class="fish-emoji">🐡</span>
+        <div class="fish-name">??? 淡水鱼类</div>
+        <span class="fish-latin">Unknown Species</span>
+        <div class="fish-sub">未解锁</div>
+        <span class="locked-hint">Angler 会员可解锁</span>
+      </div>
+
+    </div><!-- /codexGrid -->
+  </div>
+
+  <!-- RIGHT: SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- 最近成就 -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">🏅 最近成就</div>
+
+      <div class="achievement-item">
+        <div class="achievement-icon">🥇</div>
+        <div style="flex:1;">
+          <div class="ach-name">首次钓获</div>
+          <div class="ach-desc">钓获你的第一条鱼</div>
+          <div class="ach-footer">
+            <span class="ach-xp">+50 XP</span>
+            <span class="ach-done">已获得</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievement-item">
+        <div class="achievement-icon silver">🥈</div>
+        <div style="flex:1;">
+          <div class="ach-name">淡水探索者</div>
+          <div class="ach-desc">解锁 5 种淡水鱼类</div>
+          <div class="ach-footer">
+            <span class="ach-xp">+120 XP</span>
+            <span class="ach-done">已获得</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievement-item">
+        <div class="achievement-icon bronze">🥉</div>
+        <div style="flex:1;">
+          <div class="ach-name">标本猎人</div>
+          <div class="ach-desc">钓获第一条标本级鱼</div>
+          <div class="ach-footer">
+            <span class="ach-xp">+200 XP</span>
+            <span class="ach-done">已获得</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:12px;">
+        <a href="#" style="font-size:0.8rem;color:var(--green-bright);text-decoration:none;font-weight:600;">查看全部 8 项成就 →</a>
+      </div>
+    </div>
+
+    <!-- XP 等级进度 -->
+    <div class="sidebar-card">
+      <div class="sidebar-title">⚡ 等级进度</div>
+
+      <div class="xp-level-row">
+        <div class="xp-level-badge">12</div>
+        <div class="xp-level-info">
+          <div class="xp-level-label">当前等级</div>
+          <div class="xp-level-name">资深钓手</div>
+        </div>
+      </div>
+
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-fill" style="width: 85.5%;"></div>
+      </div>
+      <div class="xp-numbers">
+        <span class="highlight">3,420 XP</span>
+        <span>距离等级 13：580 XP</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;font-weight:800;color:var(--text-primary);">47</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);">已收录</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;font-weight:800;color:var(--gold-light);">2</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);">标本</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;font-weight:800;color:var(--purple-light);">1</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);">纪录</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;font-weight:800;color:var(--green-bright);">8</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);">成就</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 升级提示 -->
+    <div class="sidebar-card gold-border">
+      <div class="upgrade-title">✨ 升级解锁更多功能</div>
+      <div class="upgrade-desc">
+        升级至 <strong style="color:var(--gold-light);">Angler 会员</strong>（€45/年），解锁完整鱼册体验：
+      </div>
+      <ul class="upgrade-features">
+        <li>无限渔获日志记录</li>
+        <li>解锁全部 135 种鱼类</li>
+        <li>高级筛选与排序</li>
+        <li>官方标本认证资格</li>
+        <li>专属会员成就徽章</li>
+      </ul>
+      <a href="#" class="btn-upgrade">查看会员方案</a>
+    </div>
+
+  </div><!-- /sidebar -->
+
+</div><!-- /main-content -->
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <p>© 2024 CastIreland · 爱尔兰钓鱼俱乐部</p>
+    <div class="footer-links">
+      <a href="#">隐私政策</a>
+      <a href="#">服务条款</a>
+      <a href="#">联系我们</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── JS: FILTER LOGIC ── -->
+<script>
+  const tabs = document.querySelectorAll('.filter-tab');
+  const cards = document.querySelectorAll('.fish-card');
+  const countDisplay = document.getElementById('count-display');
+
+  function updateCount() {
+    const visible = document.querySelectorAll('.fish-card:not(.hidden)').length;
+    countDisplay.textContent = visible;
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Update active tab
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.dataset.filter;
+
+      cards.forEach(card => {
+        const types = (card.dataset.types || '').split(' ');
+
+        if (filter === 'all') {
+          card.classList.remove('hidden');
+          return;
+        }
+
+        if (filter === 'locked') {
+          // Show only locked cards
+          if (card.classList.contains('locked')) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+          return;
+        }
+
+        if (filter === 'specimen') {
+          // Show specimen & record unlocked cards
+          if (types.includes('specimen') && !card.classList.contains('locked')) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+          return;
+        }
+
+        // freshwater / saltwater / migratory
+        if (types.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      updateCount();
+    });
+  });
+
+  // Init count
+  updateCount();
+</script>
+
+</body>
+</html>

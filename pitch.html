@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CastIreland 项目提案 — 爱尔兰首个游戏化钓鱼会员平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-base: #061210;
+      --bg-surface: #0b1c14;
+      --bg-card: #0f2018;
+      --bg-card-hover: #142a22;
+      --green-primary: #2E8B57;
+      --green-bright: #3CB371;
+      --gold: #C8952A;
+      --gold-light: #E8B040;
+      --gold-bright: #FFD060;
+      --blue-water: #1a6b9a;
+      --text-primary: #F0EDE8;
+      --text-secondary: #8CAE98;
+      --text-muted: #4D7060;
+      --border: rgba(46,139,87,0.18);
+      --border-bright: rgba(46,139,87,0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      background: rgba(6,18,16,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      gap: 32px;
+    }
+
+    .navbar-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      margin-right: auto;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .navbar-links a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+
+    .navbar-links a:hover {
+      color: var(--text-primary);
+      background: rgba(46,139,87,0.12);
+    }
+
+    .navbar-links a.active {
+      color: var(--green-bright);
+      background: rgba(46,139,87,0.16);
+      border: 1px solid var(--border-bright);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+      background: linear-gradient(160deg, #061e14 0%, #061210 40%, #03100c 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(46,139,87,0.025) 40px,
+        rgba(46,139,87,0.025) 41px
+      );
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(ellipse at center, rgba(46,139,87,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border: 1px solid var(--gold);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      background: rgba(200,149,42,0.08);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--text-secondary);
+      font-weight: 300;
+      max-width: 620px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-stat {
+      background: rgba(15,32,24,0.8);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      padding: 20px 28px;
+      min-width: 160px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #1a0e00;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(200,149,42,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(200,149,42,0.5);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--green-bright);
+      font-weight: 600;
+      font-size: 15px;
+      border: 1.5px solid var(--border-bright);
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(46,139,87,0.1);
+      border-color: var(--green-bright);
+      transform: translateY(-2px);
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section {
+      padding: 96px 24px;
+    }
+
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    /* ─── MARKET OPPORTUNITY ─── */
+    #market {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .market-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .market-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+    }
+
+    .market-card-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .market-card-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .market-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .market-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── COMPETITOR ─── */
+    #competitor {
+      background: var(--bg-base);
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .compare-table thead tr {
+      background: rgba(15,32,24,0.9);
+    }
+
+    .compare-table th {
+      padding: 16px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .compare-table th.us-col {
+      color: var(--green-bright);
+      background: rgba(46,139,87,0.1);
+    }
+
+    .compare-table td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tr:hover td {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .compare-table td.us-col {
+      background: rgba(46,139,87,0.06);
+    }
+
+    .compare-table td.feature-col {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .tag-yes {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #4ade80;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .tag-no {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #f87171;
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .tag-partial {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold-light);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    /* ─── FEATURES ─── */
+    #features {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .feature-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ─── GAMIFICATION ─── */
+    #gamification {
+      background: var(--bg-base);
+    }
+
+    .gami-subsection {
+      margin-bottom: 72px;
+    }
+
+    .gami-subsection:last-child {
+      margin-bottom: 0;
+    }
+
+    .gami-header {
+      margin-bottom: 36px;
+    }
+
+    .gami-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .gami-header p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    /* Fish codex */
+    .fish-codex-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .fish-codex-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .fish-codex-text p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .codex-progress-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .codex-progress-bar {
+      height: 8px;
+      background: rgba(46,139,87,0.15);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .codex-progress-fill {
+      height: 100%;
+      width: 34.8%;
+      background: linear-gradient(90deg, var(--green-primary), var(--green-bright));
+      border-radius: 100px;
+      transition: width 1.5s ease;
+    }
+
+    .fish-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .fish-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      transition: transform 0.2s;
+      cursor: default;
+    }
+
+    .fish-cell:hover {
+      transform: scale(1.08);
+    }
+
+    .fish-cell.unlocked {
+      background: rgba(46,139,87,0.2);
+      border: 1.5px solid var(--green-primary);
+    }
+
+    .fish-cell.locked {
+      background: rgba(30,30,30,0.6);
+      border: 1.5px solid rgba(255,255,255,0.06);
+      filter: grayscale(1);
+      opacity: 0.5;
+    }
+
+    .fish-cell-label {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .fish-cell.unlocked .fish-cell-label {
+      color: var(--text-secondary);
+    }
+
+    /* Achievements */
+    .badges-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100px;
+    }
+
+    .badge-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: transform 0.2s;
+      cursor: default;
+    }
+
+    .badge-circle:hover {
+      transform: scale(1.1);
+    }
+
+    .badge-circle.earned {
+      background: radial-gradient(135deg, #2a6e3f, #1a4028);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 20px rgba(200,149,42,0.3);
+    }
+
+    .badge-circle.locked {
+      background: rgba(20,20,20,0.8);
+      border: 2px solid rgba(255,255,255,0.08);
+      filter: grayscale(0.8);
+      opacity: 0.45;
+    }
+
+    .badge-circle.special {
+      background: radial-gradient(135deg, #1a2030, #080e18);
+      border: 2px solid rgba(200,149,42,0.4);
+      box-shadow: 0 0 14px rgba(100,100,200,0.2);
+    }
+
+    .badge-circle.legendary {
+      background: radial-gradient(135deg, #1a1008, #0d0808);
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+
+    .badge-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .badge-name.earned {
+      color: var(--gold-light);
+    }
+
+    /* Leaderboard */
+    .leaderboard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .leaderboard-header {
+      padding: 16px 24px;
+      background: rgba(46,139,87,0.1);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .leaderboard-header h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .leaderboard-header span {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .leaderboard-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .leaderboard-row:last-child {
+      border-bottom: none;
+    }
+
+    .leaderboard-row:hover {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .lb-rank {
+      font-size: 16px;
+      min-width: 28px;
+    }
+
+    .lb-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-primary), var(--blue-water));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: white;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .lb-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .lb-stats {
+      text-align: right;
+    }
+
+    .lb-species {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-bright);
+    }
+
+    .lb-points {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ─── MEMBERSHIP ─── */
+    #membership {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--green-primary);
+      background: rgba(15,32,24,0.95);
+      transform: scale(1.03);
+      box-shadow: 0 8px 40px rgba(46,139,87,0.2);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.03) translateY(-4px);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--green-primary), var(--green-bright));
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .pricing-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .pricing-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .pricing-period {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .pricing-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 24px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .pricing-features li .check {
+      color: var(--green-bright);
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pricing-features li.highlight {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ─── REVENUE ─── */
+    #revenue {
+      background: var(--bg-base);
+    }
+
+    .revenue-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .chart-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      height: 420px;
+      position: relative;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .revenue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .revenue-table th {
+      padding: 10px 12px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .revenue-table th:first-child {
+      text-align: left;
+    }
+
+    .revenue-table td {
+      padding: 9px 12px;
+      text-align: right;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(46,139,87,0.08);
+    }
+
+    .revenue-table td:first-child {
+      text-align: left;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .revenue-table .divider td {
+      padding: 2px 0;
+      background: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .revenue-table .highlight td {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .revenue-table .highlight td:first-child {
+      color: var(--gold-light);
+    }
+
+    .revenue-table .profit-rate td:first-child {
+      color: var(--green-bright);
+    }
+
+    .revenue-table .profit-rate td {
+      color: var(--green-bright);
+      font-weight: 600;
+    }
+
+    .revenue-note {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ─── ROI ─── */
+    #roi {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .roi-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .investment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .investment-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inv-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(46,139,87,0.07);
+      gap: 16px;
+    }
+
+    .inv-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .inv-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .inv-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .inv-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .inv-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0 0;
+    }
+
+    .inv-total .inv-label {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .inv-total .inv-value {
+      font-size: 22px;
+      color: var(--gold-bright);
+    }
+
+    .inv-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-node {
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .timeline-line-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 24px;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .timeline-dot.invest {
+      background: var(--blue-water);
+      box-shadow: 0 0 12px rgba(26,107,154,0.5);
+    }
+
+    .timeline-dot.year1 { background: var(--text-muted); }
+    .timeline-dot.year2 { background: var(--green-primary); box-shadow: 0 0 12px rgba(46,139,87,0.4); }
+    .timeline-dot.year3 { background: var(--gold); box-shadow: 0 0 12px rgba(200,149,42,0.5); }
+
+    .timeline-connector {
+      flex: 1;
+      width: 2px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .timeline-content {
+      padding-bottom: 32px;
+      flex: 1;
+    }
+
+    .timeline-node:last-child .timeline-content {
+      padding-bottom: 0;
+    }
+
+    .timeline-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .timeline-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-milestone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(46,139,87,0.12);
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--green-bright);
+      margin-top: 6px;
+    }
+
+    .roi-big-numbers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .roi-big-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .roi-big-card.highlight {
+      border-color: var(--gold);
+      background: rgba(200,149,42,0.05);
+    }
+
+    .roi-big-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .roi-big-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .roi-big-card.highlight .roi-big-value {
+      color: var(--gold-bright);
+    }
+
+    /* ─── CTA ─── */
+    #cta {
+      background: linear-gradient(160deg, #061e14 0%, #061210 100%);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .cta-inner p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .cta-footnote {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #040e0b;
+      border-top: 1px solid var(--border);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-left {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .footer-right {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      .navbar-links {
+        gap: 4px;
+      }
+
+      .navbar-links a {
+        font-size: 11px;
+        padding: 5px 8px;
+      }
+
+      section {
+        padding: 64px 16px;
+      }
+
+      .fish-codex-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .revenue-layout,
+      .roi-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .roi-big-numbers {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-card.featured {
+        transform: none;
+      }
+
+      .pricing-card.featured:hover {
+        transform: translateY(-4px);
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-stats {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-stat {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    .fade-in-up.delay-1 { animation-delay: 0.1s; }
+    .fade-in-up.delay-2 { animation-delay: 0.22s; }
+    .fade-in-up.delay-3 { animation-delay: 0.34s; }
+    .fade-in-up.delay-4 { animation-delay: 0.46s; }
+
+    /* counter animation */
+    .count-up {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────── NAVBAR ─────────────── -->
+<nav class="navbar">
+  <a href="#" class="navbar-logo">🎣 CastIreland</a>
+  <ul class="navbar-links">
+    <li><a href="pitch.html" class="active">项目提案</a></li>
+    <li><a href="index.html">网站首页</a></li>
+    <li><a href="fish-codex.html">鱼册系统</a></li>
+    <li><a href="membership.html">会员定价</a></li>
+  </ul>
+</nav>
+
+<!-- ─────────────── HERO ─────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge fade-in-up">📊 市场分析报告 · 2026</div>
+    <h1 class="fade-in-up delay-1">爱尔兰首个<br>游戏化钓鱼会员平台</h1>
+    <p class="hero-subtitle fade-in-up delay-2">
+      把 €7.5 亿市场的数字化空白，变成您俱乐部的持续收入
+    </p>
+    <div class="hero-stats fade-in-up delay-3">
+      <div class="hero-stat">
+        <div class="hero-stat-number">
+          <span class="count-up" data-target="750" data-prefix="€" data-suffix="亿">0</span>
+        </div>
+        <div class="hero-stat-label">爱尔兰钓鱼年产值</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">
+          <span class="count-up" data-target="144000" data-suffix="">0</span>
+        </div>
+        <div class="hero-stat-label">年度国际钓鱼游客</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">
+          <span class="count-up" data-target="0" data-suffix="个" data-label-override="0个">0个</span>
+        </div>
+        <div class="hero-stat-label">做对了游戏化的竞品</div>
+      </div>
+    </div>
+    <div class="hero-cta fade-in-up delay-4">
+      <a href="#features" class="btn-primary">查看完整提案 ↓</a>
+      <a href="#cta" class="btn-outline">预约洽谈</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── FEATURES ─────────────── -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-label">产品功能</div>
+    <h2 class="section-title">六大核心功能模块</h2>
+    <p class="section-subtitle">从内容基础到游戏化变现，全面覆盖用户旅程每一个触点。</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <div class="feature-title">爱尔兰钓点地图</div>
+        <div class="feature-desc">标注 100+ 热门钓点，含许可证要求、鱼种分布、最佳钓鱼季节、停车与设施信息，支持按郡筛选和收藏标记</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <div class="feature-title">135 种鱼种图鉴</div>
+        <div class="feature-desc">完整爱尔兰鱼类数据库，中英双语说明，含标本重量标准、全国纪录、生态习性及钓法建议</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎮</div>
+        <div class="feature-title">游戏化鱼册收集</div>
+        <div class="feature-desc">解锁机制 + 5 种状态（未发现→已钓到→已测量→标本→纪录），集齐全部 135 种是终极成就挑战</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">多维度排行榜</div>
+        <div class="feature-desc">物种多样榜、最大鱼体重榜、月度积分榜、郡级本地榜，四榜独立运营，覆盖不同类型玩家</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✈️</div>
+        <div class="feature-title">钓鱼旅行团</div>
+        <div class="feature-desc">本地向导信息展示、行程详情页、在线询价表单、佣金分成系统，将平台流量直接转化为旅游收入</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎖️</div>
+        <div class="feature-title">成就徽章系统</div>
+        <div class="feature-desc">20+ 成就类型，铜银金三阶段递进，专属徽章外框可在社区展示，强力驱动分享裂变和老用户复访</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── GAMIFICATION ─────────────── -->
+<section id="gamification">
+  <div class="section-inner">
+    <div class="section-label">游戏化系统深度展示</div>
+    <h2 class="section-title">会员为什么会每天主动回来？</h2>
+    <p class="section-subtitle">三套机制环环相扣，让平台成为钓鱼者的"社交主场"，而非工具性网站。</p>
+
+    <!-- A: Fish Codex -->
+    <div class="gami-subsection">
+      <div class="fish-codex-layout">
+        <div class="fish-codex-text">
+          <h3>🐟 专属鱼册收集系统</h3>
+          <p>
+            每位会员都有属于自己的专属鱼册。
+            钓到新鱼种时，该鱼从"灰色剪影"变为"彩色解锁"，配合动画效果，带来强烈的成就感。
+            集齐爱尔兰 135 种鱼类是终极挑战——这是让玩家持续回来的核心驱动力。
+          </p>
+          <div class="codex-progress-label">已收集 <strong style="color: var(--green-bright);">47</strong> / 135 种</div>
+          <div class="codex-progress-bar">
+            <div class="codex-progress-fill" id="codexProgressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div>
+          <div class="fish-grid">
+            <div class="fish-cell unlocked">🐟<span class="fish-cell-label">Atlantic Salmon</span></div>
+            <div class="fish-cell unlocked">🎣<span class="fish-cell-label">Brown Trout</span></div>
+            <div class="fish-cell unlocked">🐡<span class="fish-cell-label">Pike</span></div>
+            <div class="fish-cell unlocked">🦐<span class="fish-cell-label">Bream</span></div>
+            <div class="fish-cell unlocked">🐠<span class="fish-cell-label">Perch</span></div>
+            <div class="fish-cell unlocked">🦑<span class="fish-cell-label">Pollock</span></div>
+            <div class="fish-cell locked">❓<span class="fish-cell-label">???</span></div>
+            <div class="fish-cell locked">❓<span class="fish-cell-label">???</span></div>
+            <div class="fish-cell locked">❓<span class="fish-cell-label">???</span></div>
+            <div class="fish-cell locked">❓<span class="fish-cell-label">???</span></div>
+            <div class="fish-cell locked">❓<span class="fish-cell-label">???</span></div>
+            <div class="fish-cell locked">❓<span class="fish-cell-label">???</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B: Achievements -->
+    <div class="gami-subsection">
+      <div class="gami-header">
+        <h3>🎖️ 成就徽章系统</h3>
+        <p>20+ 种成就，三阶段递进解锁。稀有成就展示在个人主页，是社区身份的象征。</p>
+      </div>
+      <div class="badges-grid">
+        <div class="badge-item">
+          <div class="badge-circle earned">🎣</div>
+          <div class="badge-name earned">初次出竿</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-circle earned">🐟</div>
+          <div class="badge-name earned">博物学家<br>集齐20种</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-circle earned">🏆</div>
+          <div class="badge-name earned">大物猎手<br>标本重量</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-circle locked">🦈</div>
+          <div class="badge-name">深海传奇<br>钓到蓝鲨</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-circle locked">🗺️</div>
+          <div class="badge-name">环岛探钓<br>五郡钓鱼</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-circle locked">❄️</div>
+          <div class="badge-name">冬季勇士<br>12月冬钓</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-circle special">🌟</div>
+          <div class="badge-name">全图鉴<br>集齐全部</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-circle legendary">👑</div>
+          <div class="badge-name">爱尔兰传奇<br>传说成就</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C: Leaderboard -->
+    <div class="gami-subsection">
+      <div class="gami-header">
+        <h3>📊 物种多样榜 · 实时排名</h3>
+        <p>四榜独立运营，每月重置积分榜，让不同类型的钓手都有机会登顶，社区竞争持续活跃。</p>
+      </div>
+      <div class="leaderboard-card">
+        <div class="leaderboard-header">
+          <span style="font-size:16px;">🏆</span>
+          <h4>物种多样榜 — 2026年6月</h4>
+          <span>实时更新</span>
+        </div>
+        <div class="leaderboard-row">
+          <span class="lb-rank">🥇</span>
+          <div class="lb-avatar">S</div>
+          <div class="lb-name">SeánMcBride</div>
+          <div class="lb-stats">
+            <div class="lb-species">89 种</div>
+            <div class="lb-points">12,450 积分</div>
+          </div>
+        </div>
+        <div class="leaderboard-row">
+          <span class="lb-rank">🥈</span>
+          <div class="lb-avatar">K</div>
+          <div class="lb-name">KerryAngler</div>
+          <div class="lb-stats">
+            <div class="lb-species">76 种</div>
+            <div class="lb-points">10,200 积分</div>
+          </div>
+        </div>
+        <div class="leaderboard-row">
+          <span class="lb-rank">🥉</span>
+          <div class="lb-avatar">W</div>
+          <div class="lb-name">WildWestFisher</div>
+          <div class="lb-stats">
+            <div class="lb-species">71 种</div>
+            <div class="lb-points">9,840 积分</div>
+          </div>
+        </div>
+        <div class="leaderboard-row">
+          <span class="lb-rank" style="font-size:13px;color:var(--text-muted);">4</span>
+          <div class="lb-avatar" style="background:linear-gradient(135deg,#4a4a4a,#2a2a2a);">P</div>
+          <div class="lb-name">PaddyRiverKing</div>
+          <div class="lb-stats">
+            <div class="lb-species">65 种</div>
+            <div class="lb-points">8,600 积分</div>
+          </div>
+        </div>
+        <div class="leaderboard-row">
+          <span class="lb-rank" style="font-size:13px;color:var(--text-muted);">5</span>
+          <div class="lb-avatar" style="background:linear-gradient(135deg,#4a4a4a,#2a2a2a);">C</div>
+          <div class="lb-name">ConnemaraGhost</div>
+          <div class="lb-stats">
+            <div class="lb-species">58 种</div>
+            <div class="lb-points">7,300 积分</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── MEMBERSHIP ─────────────── -->
+<section id="membership">
+  <div class="section-inner">
+    <div class="section-label">会员体系</div>
+    <h2 class="section-title">三级会员体系</h2>
+    <p class="section-subtitle">免费层获客，标准层变现，高级层建立忠诚——三级设计经过验证的订阅增长模型。</p>
+    <div class="pricing-grid">
+
+      <!-- Explorer -->
+      <div class="pricing-card">
+        <div class="pricing-name">Explorer</div>
+        <div class="pricing-price">免费</div>
+        <div class="pricing-period">永久免费，含广告</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span>基础信息浏览</li>
+          <li><span class="check">✓</span>钓点地图（有限功能）</li>
+          <li><span class="check">✓</span>每月 10 条钓获记录</li>
+          <li><span class="check">✓</span>旅行团信息查询</li>
+          <li><span class="check" style="color:var(--text-muted);">—</span><span style="color:var(--text-muted);">含广告展示</span></li>
+        </ul>
+      </div>
+
+      <!-- Angler - Featured -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">⭐ 最受欢迎</div>
+        <div class="pricing-name">Angler</div>
+        <div class="pricing-price">€45</div>
+        <div class="pricing-period">每年 · 约 €3.75/月</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span>所有免费功能</li>
+          <li class="highlight"><span class="check">✓</span><strong>完整鱼册收集系统</strong></li>
+          <li class="highlight"><span class="check">✓</span><strong>成就徽章 + XP 积分</strong></li>
+          <li class="highlight"><span class="check">✓</span><strong>排行榜参与资格</strong></li>
+          <li><span class="check">✓</span>无限钓获记录</li>
+          <li><span class="check">✓</span>完整钓点地图</li>
+          <li><span class="check">✓</span>无广告体验</li>
+        </ul>
+      </div>
+
+      <!-- Master Angler -->
+      <div class="pricing-card">
+        <div class="pricing-name">Master Angler</div>
+        <div class="pricing-price">€99</div>
+        <div class="pricing-period">每年 · 约 €8.25/月</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span>所有标准功能</li>
+          <li class="highlight"><span class="check">✓</span><strong>高级数据分析</strong>（天气/月相关联）</li>
+          <li class="highlight"><span class="check">✓</span><strong>旅行团早鸟优先</strong>报名</li>
+          <li class="highlight"><span class="check">✓</span>专属徽章外框和称号</li>
+          <li><span class="check">✓</span>离线地图下载</li>
+          <li><span class="check">✓</span>多俱乐部账号管理</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── REVENUE ─────────────── -->
+<section id="revenue">
+  <div class="section-inner">
+    <div class="section-label">商业预测</div>
+    <h2 class="section-title">三年收入预测</h2>
+    <p class="section-subtitle">保守估算，基于爱尔兰 20 万活跃垂钓者 0.15%→2.8% 市场渗透率递进模型。</p>
+    <div class="revenue-layout">
+      <div>
+        <div class="chart-container">
+          <div class="chart-title">年度收入构成（€）</div>
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+      <div>
+        <table class="revenue-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Year 1</th>
+              <th>Year 2</th>
+              <th>Year 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>注册用户</td>
+              <td>800</td>
+              <td>4,000</td>
+              <td>15,000</td>
+            </tr>
+            <tr>
+              <td>付费会员</td>
+              <td>160</td>
+              <td>700</td>
+              <td>2,500</td>
+            </tr>
+            <tr class="divider"><td colspan="4"></td></tr>
+            <tr>
+              <td>会员收入</td>
+              <td style="color:var(--green-bright);">€9,360</td>
+              <td style="color:var(--green-bright);">€40,950</td>
+              <td style="color:var(--green-bright);">€146,250</td>
+            </tr>
+            <tr>
+              <td>旅行团佣金</td>
+              <td style="color:var(--blue-water);">€10,500</td>
+              <td style="color:var(--blue-water);">€45,600</td>
+              <td style="color:var(--blue-water);">€153,600</td>
+            </tr>
+            <tr>
+              <td>广告赞助</td>
+              <td style="color:var(--gold-light);">€3,600</td>
+              <td style="color:var(--gold-light);">€8,400</td>
+              <td style="color:var(--gold-light);">€24,000</td>
+            </tr>
+            <tr class="divider"><td colspan="4"></td></tr>
+            <tr class="highlight">
+              <td>年度总收入</td>
+              <td>€23,460</td>
+              <td>€94,950</td>
+              <td>€323,850</td>
+            </tr>
+            <tr>
+              <td>年度总成本</td>
+              <td>€9,800</td>
+              <td>€28,600</td>
+              <td>€60,000</td>
+            </tr>
+            <tr class="divider"><td colspan="4"></td></tr>
+            <tr class="highlight" style="">
+              <td style="color:var(--gold-bright);">年度净利润</td>
+              <td style="color:var(--gold-bright);">€13,660</td>
+              <td style="color:var(--gold-bright);">€66,350</td>
+              <td style="color:var(--gold-bright);">€263,850</td>
+            </tr>
+            <tr class="profit-rate">
+              <td>利润率</td>
+              <td>58%</td>
+              <td>70%</td>
+              <td>82%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="revenue-note">
+          * 基于爱尔兰 20 万活跃垂钓者保守 0.15%→2.8% 市场渗透率。旅行团佣金按平均 €33/单计算。Year 2 旅行团假设 30% 周转增长，Year 3 引入国际中文客群。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── ROI ─────────────── -->
+<section id="roi">
+  <div class="section-inner">
+    <div class="section-label">投资回报分析</div>
+    <h2 class="section-title">投入多少，能赚多少？</h2>
+    <p class="section-subtitle">一次性建站投入，持续性收入回报——数字会说话。</p>
+    <div class="roi-layout">
+
+      <!-- Left: Investment breakdown -->
+      <div class="investment-card">
+        <h3>💰 建站投入明细（一次性）</h3>
+        <div class="inv-item">
+          <div class="inv-label">核心网站开发<br><small style="color:var(--text-muted);">认证/日志/地图/旅行团</small></div>
+          <div class="inv-value">€6,300</div>
+        </div>
+        <div class="inv-item">
+          <div class="inv-label">游戏化系统<br><small style="color:var(--text-muted);">鱼册/成就/积分/排行榜</small></div>
+          <div class="inv-value">€4,200</div>
+        </div>
+        <div class="inv-item">
+          <div class="inv-label">旅行团预订与佣金系统</div>
+          <div class="inv-value">€2,800</div>
+        </div>
+        <div class="inv-divider"></div>
+        <div class="inv-total">
+          <div class="inv-label">建站总费用</div>
+          <div class="inv-value">€13,300</div>
+        </div>
+
+        <div class="inv-section-title">📅 月度运营成本</div>
+        <div class="inv-item">
+          <div class="inv-label">第 1–12 月（服务器 + 维护）</div>
+          <div class="inv-value">€400/月</div>
+        </div>
+        <div class="inv-item">
+          <div class="inv-label">第 13+ 月（随用户增长）</div>
+          <div class="inv-value">€450–750/月</div>
+        </div>
+      </div>
+
+      <!-- Right: Timeline -->
+      <div>
+        <div class="timeline">
+          <div class="timeline-node">
+            <div class="timeline-line-col">
+              <div class="timeline-dot invest"></div>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-tag">建站</div>
+              <div class="timeline-main">投入 €13,300</div>
+              <div class="timeline-sub">一次性建站费用，代码完全归您所有</div>
+            </div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-line-col">
+              <div class="timeline-dot year1"></div>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-tag">Year 1</div>
+              <div class="timeline-main">净利润 €13,660</div>
+              <div class="timeline-sub">累计回收 €13,660</div>
+              <div class="timeline-milestone">✅ Year 1 末收回全部建站投入</div>
+            </div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-line-col">
+              <div class="timeline-dot year2"></div>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-tag">Year 2</div>
+              <div class="timeline-main">净利润 €66,350</div>
+              <div class="timeline-sub">累计回收 €80,010</div>
+            </div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-line-col">
+              <div class="timeline-dot year3"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-tag">Year 3</div>
+              <div class="timeline-main">净利润 €263,850</div>
+              <div class="timeline-sub">3年总回报 €343,860</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="roi-big-numbers">
+          <div class="roi-big-card">
+            <div class="roi-big-label">3年总投入</div>
+            <div class="roi-big-value">€13,300</div>
+          </div>
+          <div class="roi-big-card">
+            <div class="roi-big-label">3年总回报</div>
+            <div class="roi-big-value">€343,860</div>
+          </div>
+          <div class="roi-big-card highlight">
+            <div class="roi-big-label">3年 ROI</div>
+            <div class="roi-big-value">2,585%</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── CTA ─────────────── -->
+<section id="cta">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <h2>准备好开始了吗？</h2>
+      <p>爱尔兰钓鱼市场的数字化窗口期不会永远开着。<br>现在行动，锁定先发优势。</p>
+      <div class="cta-buttons">
+        <a href="mailto:hello@castireland.com" class="btn-primary" style="padding: 16px 40px; font-size: 16px;">立即启动项目</a>
+        <a href="#" class="btn-outline" style="padding: 16px 40px; font-size: 16px;">下载完整提案 PDF</a>
+      </div>
+      <div class="cta-footnote">
+        开发周期约 15 周 · 代码完全归您所有 · 支持后续按需扩展
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── FOOTER ─────────────── -->
+<footer class="footer">
+  <div class="footer-left">🎣 CastIreland 提案文件</div>
+  <div class="footer-right">由专业团队出品 · 数据来源：IFI、Fishing in Ireland、Angling Ireland</div>
+</footer>
+
+<script>
+  // ─── COUNT-UP ANIMATION ───
+  function animateCountUp(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '';
+    const labelOverride = el.dataset.labelOverride;
+
+    if (labelOverride !== undefined) {
+      el.textContent = labelOverride;
+      return;
+    }
+
+    if (target === 0) {
+      el.textContent = prefix + '0' + suffix;
+      return;
+    }
+
+    const duration = 1800;
+    const start = performance.now();
+
+    function formatNumber(n) {
+      if (target >= 100000) {
+        return n.toLocaleString('en-US');
+      }
+      return n.toString();
+    }
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = prefix + formatNumber(current) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  // Hero stat special format
+  const heroStatEls = document.querySelectorAll('.count-up');
+  let heroObserved = false;
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !heroObserved) {
+        heroObserved = true;
+        heroStatEls.forEach(el => animateCountUp(el));
+        heroObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const heroSection = document.querySelector('.hero');
+  if (heroSection) heroObserver.observe(heroSection);
+
+  // Fix hero stat 1: €7.5亿
+  const heroStats = document.querySelectorAll('.hero-stat-number');
+  if (heroStats.length >= 1) {
+    const firstStat = heroStats[0].querySelector('.count-up');
+    if (firstStat) {
+      firstStat.dataset.target = '750';
+      firstStat.dataset.prefix = '€';
+      firstStat.dataset.suffix = '亿';
+    }
+  }
+
+  // ─── CODEX PROGRESS ANIMATION ───
+  const progressFill = document.getElementById('codexProgressFill');
+  const codexObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        progressFill.style.width = '34.8%';
+        codexObs.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+  if (progressFill) codexObs.observe(progressFill);
+
+  // ─── CHART.JS REVENUE CHART ───
+  const ctx = document.getElementById('revenueChart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Year 1', 'Year 2', 'Year 3'],
+        datasets: [
+          {
+            label: '会员收入',
+            data: [9360, 40950, 146250],
+            backgroundColor: 'rgba(46,139,87,0.75)',
+            borderColor: '#2E8B57',
+            borderWidth: 1,
+            stack: 'stack',
+            borderRadius: 3,
+          },
+          {
+            label: '旅行团佣金',
+            data: [10500, 45600, 153600],
+            backgroundColor: 'rgba(26,107,154,0.75)',
+            borderColor: '#1a6b9a',
+            borderWidth: 1,
+            stack: 'stack',
+          },
+          {
+            label: '广告赞助',
+            data: [3600, 8400, 24000],
+            backgroundColor: 'rgba(200,149,42,0.75)',
+            borderColor: '#C8952A',
+            borderWidth: 1,
+            stack: 'stack',
+            borderRadius: { topLeft: 4, topRight: 4 },
+          },
+          {
+            label: '净利润',
+            data: [13660, 66350, 263850],
+            type: 'line',
+            borderColor: '#4CAF50',
+            backgroundColor: 'rgba(76,175,80,0.15)',
+            borderWidth: 3,
+            pointRadius: 6,
+            pointBackgroundColor: '#4CAF50',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            tension: 0.3,
+            fill: false,
+            stack: undefined,
+            order: 0,
+            yAxisID: 'y',
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false,
+        },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: '#8CAE98',
+              font: { size: 11 },
+              padding: 16,
+              boxWidth: 12,
+              boxHeight: 12,
+            }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(11,28,20,0.95)',
+            borderColor: 'rgba(46,139,87,0.4)',
+            borderWidth: 1,
+            titleColor: '#F0EDE8',
+            bodyColor: '#8CAE98',
+            padding: 12,
+            callbacks: {
+              label: function(context) {
+                const val = context.parsed.y;
+                return ` ${context.dataset.label}: €${val.toLocaleString('en-US')}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            stacked: true,
+            grid: { color: 'rgba(46,139,87,0.08)' },
+            ticks: { color: '#8CAE98', font: { size: 12 } },
+          },
+          y: {
+            stacked: true,
+            grid: { color: 'rgba(46,139,87,0.08)' },
+            ticks: {
+              color: '#8CAE98',
+              font: { size: 11 },
+              callback: val => '€' + (val >= 1000 ? (val/1000).toFixed(0) + 'k' : val)
+            },
+            border: { dash: [4, 4] }
+          }
+        }
+      }
+    });
+  }
+
+  // ─── SMOOTH SCROLL (fallback) ───
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ─── FADE IN UP on scroll ───
+  const fadeEls = document.querySelectorAll('.market-card, .feature-card, .pricing-card, .compare-table-wrap');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, i * 60);
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  fadeEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    fadeObserver.observe(el);
+  });
+</script>
+</body>
+</html>

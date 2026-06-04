@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CastIreland — Ireland's #1 Fishing Community</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #061210;
+      --bg-surface: #0b1c14;
+      --bg-card: #0f2018;
+      --bg-card-hover: #142a22;
+      --green-primary: #2E8B57;
+      --green-bright: #3CB371;
+      --gold: #C8952A;
+      --gold-light: #E8B040;
+      --text-primary: #F0EDE8;
+      --text-secondary: #8CAE98;
+      --text-muted: #4D7060;
+      --border: rgba(46,139,87,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(6,18,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--green-primary); background: rgba(46,139,87,0.08); }
+
+    .btn-gold {
+      background: var(--gold);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 30%, #0f2a18 0%, #061210 70%);
+      overflow: hidden;
+    }
+
+    /* Water ripple CSS effect */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 40% at 50% 80%, rgba(46,139,87,0.07) 0%, transparent 60%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 48px,
+          rgba(46,139,87,0.03) 48px,
+          rgba(46,139,87,0.03) 50px
+        );
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(46,139,87,0.08);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: ripple 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.15; }
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 800px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(46,139,87,0.15);
+      border: 1px solid rgba(46,139,87,0.3);
+      color: var(--green-bright);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-badge::before { content: '●'; color: #3CB371; font-size: 0.6rem; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .hero h1 span { color: var(--green-bright); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 36px;
+      font-weight: 400;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--green-primary);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover { background: var(--green-bright); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--green-primary); background: rgba(46,139,87,0.06); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 80px 40px; }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--green-bright);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+    }
+
+    .section-header { margin-bottom: 40px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+
+    /* ── CATCHES SECTION ── */
+    .catches-section { background: var(--bg-surface); }
+
+    .catches-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .catch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .catch-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); border-color: rgba(46,139,87,0.35); }
+
+    .catch-card-top {
+      height: 5px;
+    }
+
+    .catch-card-top.green { background: linear-gradient(90deg, #2E8B57, #3CB371); }
+    .catch-card-top.blue { background: linear-gradient(90deg, #1a5276, #2980b9); }
+    .catch-card-top.gold { background: linear-gradient(90deg, #C8952A, #E8B040); }
+
+    .catch-card-body { padding: 20px; }
+
+    .catch-fish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .catch-weight {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--green-bright);
+      margin-bottom: 12px;
+    }
+
+    .catch-location {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .catch-angler {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .catch-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tag-specimen {
+      background: rgba(200,149,42,0.15);
+      border: 1px solid rgba(200,149,42,0.3);
+      color: var(--gold-light);
+    }
+
+    .tag-rare {
+      background: rgba(60,179,113,0.12);
+      border: 1px solid rgba(60,179,113,0.25);
+      color: var(--green-bright);
+    }
+
+    /* ── HOTSPOTS SECTION ── */
+    .hotspots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hotspot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .hotspot-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); border-color: rgba(46,139,87,0.35); }
+
+    .hotspot-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .hotspot-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .hotspot-county {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hotspot-species {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .hotspot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hotspot-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .hotspot-link {
+      font-size: 0.82rem;
+      color: var(--green-bright);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .hotspot-link:hover { color: var(--text-primary); }
+
+    /* ── TOURS SECTION ── */
+    .tours-section { background: var(--bg-surface); }
+
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tour-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .tour-card:hover { background: var(--bg-card-hover); border-color: rgba(46,139,87,0.35); }
+
+    .tour-spots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(200,149,42,0.12);
+      border: 1px solid rgba(200,149,42,0.25);
+      color: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .tour-spots::before { content: '●'; color: var(--gold); font-size: 0.55rem; }
+
+    .tour-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .tour-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .tour-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tour-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tour-price span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .btn-gold-sm {
+      background: var(--gold);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: background 0.2s;
+    }
+
+    .btn-gold-sm:hover { background: var(--gold-light); }
+
+    /* ── CODEX SECTION ── */
+    .codex-section {
+      background: #091a12;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .codex-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .codex-points { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 18px; }
+
+    .codex-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .codex-point-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(46,139,87,0.12);
+      border: 1px solid rgba(46,139,87,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .codex-point-text strong {
+      display: block;
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .codex-point-text span {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .codex-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .codex-preview-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .codex-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .codex-mini-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      position: relative;
+    }
+
+    .codex-mini-cell.unlocked {
+      background: rgba(46,139,87,0.12);
+      border: 1px solid rgba(46,139,87,0.25);
+    }
+
+    .codex-mini-cell.locked {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      filter: grayscale(1) opacity(0.3);
+    }
+
+    .codex-mini-cell.gold-cell {
+      background: rgba(200,149,42,0.15);
+      border: 1px solid rgba(200,149,42,0.3);
+    }
+
+    /* ── LEADERBOARD SECTION ── */
+    .leaderboard-section { background: var(--bg-surface); }
+
+    .leaderboard-table {
+      max-width: 700px;
+      margin: 0 auto 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+
+    .lb-row:hover { background: var(--bg-card-hover); }
+
+    .lb-row.top1 { border-color: rgba(200,149,42,0.35); background: rgba(200,149,42,0.05); }
+
+    .lb-rank {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 32px;
+      text-align: center;
+    }
+
+    .lb-rank.gold { color: var(--gold-light); }
+    .lb-rank.silver { color: #b0bec5; }
+    .lb-rank.bronze { color: #a0785a; }
+
+    .lb-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--green-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .lb-info { flex: 1; }
+    .lb-name { font-weight: 600; color: var(--text-primary); font-size: 0.95rem; }
+    .lb-meta { font-size: 0.8rem; color: var(--text-muted); }
+
+    .lb-xp {
+      font-weight: 700;
+      color: var(--green-bright);
+      font-size: 0.95rem;
+    }
+
+    .lb-species {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .section-cta { text-align: center; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #0a1f17 0%, #061210 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 40px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-base);
+      border-top: 1px solid var(--border);
+      padding: 56px 40px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      max-width: 220px;
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .social-icon:hover { background: var(--bg-card-hover); border-color: rgba(46,139,87,0.35); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--text-secondary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 56px 20px; }
+      .catches-grid { grid-template-columns: repeat(2, 1fr); }
+      .hotspots-grid { grid-template-columns: 1fr; }
+      .tours-grid { grid-template-columns: 1fr; }
+      .codex-inner { grid-template-columns: 1fr; }
+      .codex-mini-grid { grid-template-columns: repeat(4, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .catches-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo">🎣 CastIreland</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="fish-codex.html">Fish Codex</a></li>
+    <li><a href="fish-codex.html">Leaderboard</a></li>
+    <li><a href="tours.html">Tours</a></li>
+    <li><a href="membership.html">Membership</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="index-zh.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.8rem;font-weight:600;border:1px solid rgba(46,139,87,0.3);padding:4px 10px;border-radius:12px;">中文</a>
+    <a href="#" class="btn-ghost">Login</a>
+    <a href="membership.html" class="btn-gold">Join Free</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Ireland's #1 Fishing Community Platform</div>
+    <h1>Cast Your Line in<br><span>Ireland's Wild Waters</span></h1>
+    <p class="hero-sub">Discover 135+ species, join the leaderboard, and book expert-guided fishing tours across Ireland's most iconic waters.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">12,400</span>
+        <span class="stat-label">Members</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">47,200</span>
+        <span class="stat-label">Catches</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">135</span>
+        <span class="stat-label">Species</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="fish-codex.html" class="btn-primary">Explore Fish Codex</a>
+      <a href="#tours" class="btn-outline">Browse Tours</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── LATEST CATCHES ── -->
+<section class="catches-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-label">Live Feed</div>
+      <h2 class="section-title">Fresh From the Water</h2>
+    </div>
+    <div class="catches-grid">
+      <!-- Card 1 -->
+      <div class="catch-card">
+        <div class="catch-card-top green"></div>
+        <div class="catch-card-body">
+          <div class="catch-fish-name">Atlantic Salmon</div>
+          <div class="catch-weight">8.4 kg</div>
+          <div class="catch-location">📍 Lough Corrib, Co. Galway</div>
+          <div class="catch-angler">@SeánMcBride · 2 hours ago</div>
+          <span class="catch-tag tag-specimen">🏆 Specimen Fish</span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="catch-card">
+        <div class="catch-card-top blue"></div>
+        <div class="catch-card-body">
+          <div class="catch-fish-name">Blue Shark</div>
+          <div class="catch-weight">32.1 kg</div>
+          <div class="catch-location">📍 Kerry Coast</div>
+          <div class="catch-angler">@OceanHunterPat · 4 hours ago</div>
+          <span class="catch-tag tag-rare">🌟 Rare Species</span>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="catch-card">
+        <div class="catch-card-top green"></div>
+        <div class="catch-card-body">
+          <div class="catch-fish-name">Pike</div>
+          <div class="catch-weight">12.7 kg</div>
+          <div class="catch-location">📍 River Shannon</div>
+          <div class="catch-angler">@ShannonGhost · 6 hours ago</div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="catch-card">
+        <div class="catch-card-top gold"></div>
+        <div class="catch-card-body">
+          <div class="catch-fish-name">Sea Bass</div>
+          <div class="catch-weight">4.2 kg</div>
+          <div class="catch-location">📍 Wicklow Shore</div>
+          <div class="catch-angler">@WicklowCaster · 9 hours ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOTSPOTS ── -->
+<section>
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header centered">
+      <div class="section-label">Locations</div>
+      <h2 class="section-title">Explore Fishing Hotspots</h2>
+      <p class="section-sub">100+ verified locations across Ireland's lakes, rivers and coastline</p>
+    </div>
+    <div class="hotspots-grid">
+      <div class="hotspot-card">
+        <span class="hotspot-icon">🗺️</span>
+        <div class="hotspot-name">Lough Corrib</div>
+        <div class="hotspot-county">Co. Galway</div>
+        <div class="hotspot-species">🎣 Brown Trout, Atlantic Salmon</div>
+        <div class="hotspot-footer">
+          <span class="hotspot-rating">⭐ 4.9</span>
+          <a href="#" class="hotspot-link">View Details →</a>
+        </div>
+      </div>
+      <div class="hotspot-card">
+        <span class="hotspot-icon">🗺️</span>
+        <div class="hotspot-name">River Shannon</div>
+        <div class="hotspot-county">Co. Roscommon</div>
+        <div class="hotspot-species">🎣 Pike, Bream, Rudd</div>
+        <div class="hotspot-footer">
+          <span class="hotspot-rating">⭐ 4.7</span>
+          <a href="#" class="hotspot-link">View Details →</a>
+        </div>
+      </div>
+      <div class="hotspot-card">
+        <span class="hotspot-icon">🗺️</span>
+        <div class="hotspot-name">Kerry Coast</div>
+        <div class="hotspot-county">Co. Kerry</div>
+        <div class="hotspot-species">🎣 Sea Bass, Blue Shark</div>
+        <div class="hotspot-footer">
+          <span class="hotspot-rating">⭐ 4.8</span>
+          <a href="#" class="hotspot-link">View Details →</a>
+        </div>
+      </div>
+      <div class="hotspot-card">
+        <span class="hotspot-icon">🗺️</span>
+        <div class="hotspot-name">Ballynahinch</div>
+        <div class="hotspot-county">Co. Galway</div>
+        <div class="hotspot-species">🎣 Salmon, Sea Trout</div>
+        <div class="hotspot-footer">
+          <span class="hotspot-rating">⭐ 5.0</span>
+          <a href="#" class="hotspot-link">View Details →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOURS ── -->
+<section class="tours-section" id="tours">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-label">Guided Experiences</div>
+      <h2 class="section-title">Guided Fishing Tours</h2>
+      <p class="section-sub">Expert local guides, unforgettable experiences</p>
+    </div>
+    <div class="tours-grid">
+      <div class="tour-card">
+        <span class="tour-spots">5 spots left</span>
+        <div class="tour-name">Wild Atlantic Salmon Experience</div>
+        <div class="tour-meta">3 Days · Connemara, Co. Galway</div>
+        <div class="tour-footer">
+          <div>
+            <div class="tour-price">From €420 <span>/ person</span></div>
+          </div>
+          <a href="#" class="btn-gold-sm">Book Now</a>
+        </div>
+      </div>
+      <div class="tour-card">
+        <span class="tour-spots">8 spots left</span>
+        <div class="tour-name">Blue Shark Boat Fishing</div>
+        <div class="tour-meta">Full Day · Kerry Coast</div>
+        <div class="tour-footer">
+          <div>
+            <div class="tour-price">From €180 <span>/ person</span></div>
+          </div>
+          <a href="#" class="btn-gold-sm">Book Now</a>
+        </div>
+      </div>
+      <div class="tour-card">
+        <span class="tour-spots">12 spots left</span>
+        <div class="tour-name">Pike Fishing on the Shannon</div>
+        <div class="tour-meta">Full Day · Co. Roscommon</div>
+        <div class="tour-footer">
+          <div>
+            <div class="tour-price">From €95 <span>/ person</span></div>
+          </div>
+          <a href="#" class="btn-gold-sm">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CODEX SYSTEM ── -->
+<section class="codex-section">
+  <div class="codex-inner">
+    <div class="codex-text">
+      <div class="section-label">The Fish Codex</div>
+      <h2 class="section-title">Collect All 135<br>Irish Species</h2>
+      <p style="color:var(--text-secondary);font-size:0.95rem;margin-top:10px;">Unlock your personal fish codex as you catch each species. Track your journey from beginner to Irish fishing legend.</p>
+      <ul class="codex-points">
+        <li class="codex-point">
+          <div class="codex-point-icon">🔒</div>
+          <div class="codex-point-text">
+            <strong>Discover</strong>
+            <span>135 species await. Each starts as a mysterious silhouette.</span>
+          </div>
+        </li>
+        <li class="codex-point">
+          <div class="codex-point-icon">🎣</div>
+          <div class="codex-point-text">
+            <strong>Unlock</strong>
+            <span>Catch and log each species to unlock its full profile and earn XP.</span>
+          </div>
+        </li>
+        <li class="codex-point">
+          <div class="codex-point-icon">🏆</div>
+          <div class="codex-point-text">
+            <strong>Achieve</strong>
+            <span>Complete challenges, earn badges, and climb the national leaderboard.</span>
+          </div>
+        </li>
+      </ul>
+      <div style="margin-top:32px;">
+        <a href="fish-codex.html" class="btn-primary">Open My Codex</a>
+      </div>
+    </div>
+    <div class="codex-preview">
+      <div class="codex-preview-title">Your Codex Preview — 47 / 135</div>
+      <div class="codex-mini-grid">
+        <div class="codex-mini-cell gold-cell">🐟</div>
+        <div class="codex-mini-cell unlocked">🐠</div>
+        <div class="codex-mini-cell unlocked">🦈</div>
+        <div class="codex-mini-cell gold-cell">🐡</div>
+        <div class="codex-mini-cell unlocked">🐟</div>
+        <div class="codex-mini-cell unlocked">🐠</div>
+        <div class="codex-mini-cell unlocked">🦑</div>
+        <div class="codex-mini-cell unlocked">🐟</div>
+        <div class="codex-mini-cell unlocked">🐡</div>
+        <div class="codex-mini-cell unlocked">🐟</div>
+        <div class="codex-mini-cell unlocked">🐠</div>
+        <div class="codex-mini-cell unlocked">🐟</div>
+        <div class="codex-mini-cell locked">🐟</div>
+        <div class="codex-mini-cell locked">🦈</div>
+        <div class="codex-mini-cell locked">🐠</div>
+        <div class="codex-mini-cell locked">🐡</div>
+        <div class="codex-mini-cell locked">🐟</div>
+        <div class="codex-mini-cell locked">🦑</div>
+        <div class="codex-mini-cell locked">🐟</div>
+        <div class="codex-mini-cell locked">🐠</div>
+        <div class="codex-mini-cell locked">🐡</div>
+        <div class="codex-mini-cell locked">🐟</div>
+        <div class="codex-mini-cell locked">🦈</div>
+        <div class="codex-mini-cell locked">🐟</div>
+      </div>
+      <div style="margin-top:16px;text-align:center;">
+        <div style="background:rgba(46,139,87,0.1);border-radius:4px;height:6px;overflow:hidden;">
+          <div style="width:35%;height:100%;background:linear-gradient(90deg,var(--green-primary),var(--green-bright));border-radius:4px;"></div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">35% complete · 88 species to discover</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEADERBOARD TEASER ── -->
+<section class="leaderboard-section">
+  <div style="max-width:800px;margin:0 auto;">
+    <div class="section-header centered">
+      <div class="section-label">Rankings</div>
+      <h2 class="section-title">National Leaderboard</h2>
+      <p class="section-sub">Compete with anglers across Ireland for the top spot</p>
+    </div>
+    <div class="leaderboard-table">
+      <div class="lb-row top1">
+        <div class="lb-rank gold">🥇</div>
+        <div class="lb-avatar">SM</div>
+        <div class="lb-info">
+          <div class="lb-name">SeánMcBride</div>
+          <div class="lb-meta">Co. Galway · Master Angler</div>
+        </div>
+        <div>
+          <div class="lb-xp">9,420 XP</div>
+          <div class="lb-species">87 species</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank silver">🥈</div>
+        <div class="lb-avatar" style="background:#1a5276;">OP</div>
+        <div class="lb-info">
+          <div class="lb-name">OceanHunterPat</div>
+          <div class="lb-meta">Co. Kerry · Expert Fisher</div>
+        </div>
+        <div>
+          <div class="lb-xp">8,750 XP</div>
+          <div class="lb-species">79 species</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank bronze">🥉</div>
+        <div class="lb-avatar" style="background:#6d4c41;">SG</div>
+        <div class="lb-info">
+          <div class="lb-name">ShannonGhost</div>
+          <div class="lb-meta">Co. Roscommon · Expert Fisher</div>
+        </div>
+        <div>
+          <div class="lb-xp">7,980 XP</div>
+          <div class="lb-species">72 species</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">4</div>
+        <div class="lb-avatar" style="background:#4a235a;">WC</div>
+        <div class="lb-info">
+          <div class="lb-name">WicklowCaster</div>
+          <div class="lb-meta">Co. Wicklow · Skilled Angler</div>
+        </div>
+        <div>
+          <div class="lb-xp">6,540 XP</div>
+          <div class="lb-species">63 species</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">5</div>
+        <div class="lb-avatar" style="background:#1e5631;">CF</div>
+        <div class="lb-info">
+          <div class="lb-name">ConnachtFly</div>
+          <div class="lb-meta">Co. Mayo · Skilled Angler</div>
+        </div>
+        <div>
+          <div class="lb-xp">5,820 XP</div>
+          <div class="lb-species">58 species</div>
+        </div>
+      </div>
+    </div>
+    <div class="section-cta">
+      <a href="fish-codex.html" class="btn-primary">See Full Leaderboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-banner">
+  <h2>Ready to join Ireland's fishing community?</h2>
+  <p>Free to start. Upgrade anytime. Cancel whenever.</p>
+  <div class="cta-actions">
+    <a href="membership.html" class="btn-gold" style="padding:14px 28px;font-size:1rem;">Join Free</a>
+    <a href="membership.html" class="btn-outline">View Membership Plans</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid" style="max-width:1100px;margin:0 auto 48px;">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.2rem;">🎣 CastIreland</a>
+      <p>Ireland's premier fishing community. Connecting anglers with the best waters, species, and experiences across the island.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon">📘</a>
+        <a href="#" class="social-icon">📸</a>
+        <a href="#" class="social-icon">🐦</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="fish-codex.html">Fish Codex</a></li>
+        <li><a href="fish-codex.html">Leaderboard</a></li>
+        <li><a href="index.html">Fishing Tours</a></li>
+        <li><a href="#">Hotspot Map</a></li>
+        <li><a href="#">Species Database</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Community</div>
+      <ul class="footer-links">
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Catch Reports</a></li>
+        <li><a href="#">Challenges</a></li>
+        <li><a href="membership.html">Membership</a></li>
+        <li><a href="#">Clubs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Help Centre</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Licensing Info</a></li>
+        <li><a href="#">Conservation</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:1100px;margin:0 auto;">
+    <p>© 2026 CastIreland · All rights reserved</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

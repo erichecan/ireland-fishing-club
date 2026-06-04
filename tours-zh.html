@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅行团 — CastIreland</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #061210;
+      --bg-surface: #0b1c14;
+      --bg-card: #0f2018;
+      --bg-card-hover: #142a22;
+      --green-primary: #2E8B57;
+      --green-bright: #3CB371;
+      --gold: #C8952A;
+      --gold-light: #E8B040;
+      --blue-ocean: #1a6b9a;
+      --text-primary: #F0EDE8;
+      --text-secondary: #8CAE98;
+      --text-muted: #4D7060;
+      --border: rgba(46,139,87,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif SC', 'Inter', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(6,18,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: 'Noto Serif SC', sans-serif;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-family: 'Noto Serif SC', sans-serif;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--green-primary); background: rgba(46,139,87,0.08); }
+
+    .btn-gold {
+      background: var(--gold);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-family: 'Noto Serif SC', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 100px 40px 80px;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(46,139,87,0.12) 0%, transparent 70%),
+        var(--bg-base);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(46,139,87,0.15);
+      border: 1px solid rgba(46,139,87,0.35);
+      color: var(--green-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 span { color: var(--gold-light); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 48px;
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .hero-stat span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-section {
+      padding: 0 40px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 10px 22px;
+      border-radius: 24px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-family: 'Noto Serif SC', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--green-primary);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--green-primary);
+      border-color: var(--green-primary);
+      color: #fff;
+    }
+
+    /* ── TOUR CARDS GRID ── */
+    .tours-section {
+      padding: 0 40px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tour-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tour-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(46,139,87,0.4);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+
+    .tour-card.hidden {
+      display: none;
+    }
+
+    /* Card banner */
+    .card-banner {
+      height: 180px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .card-duration {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: 'Noto Serif SC', sans-serif;
+      padding: 4px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-category {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .card-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .card-location {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .card-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .highlight-tag {
+      background: rgba(46,139,87,0.1);
+      border: 1px solid rgba(46,139,87,0.2);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .card-footer {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-gold-full {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: 'Noto Serif SC', sans-serif;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: background 0.2s;
+    }
+
+    .btn-gold-full:hover { background: var(--gold-light); }
+
+    .btn-ghost-full {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 11px 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-family: 'Noto Serif SC', sans-serif;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost-full:hover {
+      border-color: var(--green-primary);
+      color: var(--text-primary);
+      background: rgba(46,139,87,0.07);
+    }
+
+    /* ── WHY BOOK ── */
+    .why-section {
+      background: var(--bg-surface);
+      padding: 80px 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(46,139,87,0.12);
+      border: 1px solid rgba(46,139,87,0.3);
+      color: var(--green-bright);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .why-card:hover {
+      border-color: rgba(46,139,87,0.4);
+      transform: translateY(-3px);
+    }
+
+    .why-icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+    }
+
+    .why-card h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-family: 'Noto Serif SC', sans-serif;
+    }
+
+    /* ── GUIDES ── */
+    .guides-section {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .guide-card:hover {
+      border-color: rgba(46,139,87,0.4);
+      transform: translateY(-3px);
+    }
+
+    .guide-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .guide-avatar-rod {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      font-size: 1rem;
+    }
+
+    .guide-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .guide-region {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'Noto Serif SC', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .guide-years {
+      display: inline-block;
+      background: rgba(46,139,87,0.12);
+      border: 1px solid rgba(46,139,87,0.25);
+      color: var(--green-bright);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: 'Noto Serif SC', sans-serif;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .guide-specialty {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-family: 'Noto Serif SC', sans-serif;
+      margin-bottom: 14px;
+    }
+
+    .guide-stars {
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .guide-quote {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-style: italic;
+      font-family: 'Noto Serif SC', sans-serif;
+      line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-section {
+      background: linear-gradient(135deg, #0b2e1f 0%, #0d3a28 50%, #0a2820 100%);
+      border-top: 1px solid rgba(46,139,87,0.25);
+      border-bottom: 1px solid rgba(46,139,87,0.25);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .cta-section p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-family: 'Noto Serif SC', sans-serif;
+      margin-bottom: 36px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold-lg {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Noto Serif SC', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-gold-lg:hover { background: var(--gold-light); }
+
+    .btn-ghost-lg {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(46,139,87,0.4);
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: 'Noto Serif SC', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost-lg:hover {
+      border-color: var(--green-primary);
+      background: rgba(46,139,87,0.1);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 60px 40px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'Noto Serif SC', sans-serif;
+      margin-top: 12px;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: 'Noto Serif SC', sans-serif;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col li { margin-bottom: 10px; }
+
+    .footer-col a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-family: 'Noto Serif SC', sans-serif;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--text-primary); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-family: 'Noto Serif SC', sans-serif;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .tours-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .guides-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 70px 20px 60px; }
+      .filter-section { padding: 0 20px 40px; }
+      .tours-section { padding: 0 20px 60px; }
+      .tours-grid { grid-template-columns: 1fr; }
+      .why-section { padding: 60px 20px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .guides-section { padding: 60px 20px; }
+      .guides-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 60px 20px; }
+      footer { padding: 40px 20px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="index-zh.html" class="nav-logo">🎣 CastIreland</a>
+  <ul class="nav-links">
+    <li><a href="index-zh.html">首页</a></li>
+    <li><a href="fish-codex-zh.html">鱼册</a></li>
+    <li><a href="tours-zh.html" class="active">旅行团</a></li>
+    <li><a href="membership-zh.html">会员</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="tours.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.8rem;font-weight:600;border:1px solid rgba(46,139,87,0.3);padding:4px 10px;border-radius:12px;">EN</a>
+    <a href="#" class="btn-ghost">登录</a>
+    <a href="membership-zh.html" class="btn-gold">免费加入</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-tag">精品钓鱼旅行团</div>
+  <h1>探索爱尔兰最<span>传奇的垂钓水域</span></h1>
+  <p class="hero-sub">专业向导，精选地点，不可忘怀的渔获体验</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <strong>15+</strong>
+      <span>个旅行团</span>
+    </div>
+    <div class="hero-stat">
+      <strong>🎣</strong>
+      <span>专业本地向导</span>
+    </div>
+    <div class="hero-stat">
+      <strong>1–8</strong>
+      <span>人小团定制</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FILTER BAR ── -->
+<div class="filter-section">
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="freshwater">淡水钓</button>
+    <button class="filter-btn" data-filter="sea">海钓</button>
+    <button class="filter-btn" data-filter="fly">飞蝇钓</button>
+    <button class="filter-btn" data-filter="beginner">适合初学者</button>
+  </div>
+</div>
+
+<!-- ── TOUR CARDS ── -->
+<section class="tours-section">
+  <div class="tours-grid" id="toursGrid">
+
+    <!-- 旅行团 1：科内马拉三文鱼 -->
+    <div class="tour-card" data-type="freshwater fly">
+      <div class="card-banner" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&h=400&fit=crop&auto=format'); background-color: #1a5f50;">
+        <span class="card-duration">3 天</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">淡水钓 · 飞蝇钓</div>
+        <div class="card-title">科内马拉三文鱼体验</div>
+        <div class="card-location">📍 科内马拉，戈尔韦郡</div>
+        <div class="card-desc">涉足清澈的山间溪流，追逐野生大西洋三文鱼，感受纯粹的爱尔兰垂钓之美。</div>
+        <div class="card-highlights">
+          <span class="highlight-tag">🐟 大西洋三文鱼</span>
+          <span class="highlight-tag">⭐ 专业向导</span>
+          <span class="highlight-tag">👥 最多 4 人</span>
+          <span class="highlight-tag">🎣 飞蝇钓装备全配</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">
+          <span class="price-amount">€299</span>
+          <span class="price-label">/ 人</span>
+        </div>
+        <div class="card-actions">
+          <a href="#" class="btn-gold-full">立即预订</a>
+          <a href="#" class="btn-ghost-full">了解详情</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 旅行团 2：申农河梭子鱼 -->
+    <div class="tour-card" data-type="freshwater">
+      <div class="card-banner" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=800&h=400&fit=crop&auto=format'); background-color: #0b3d2e;">
+        <span class="card-duration">2 天</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">淡水钓</div>
+        <div class="card-title">申农河梭子鱼探险</div>
+        <div class="card-location">📍 申农河，罗斯康芒郡</div>
+        <div class="card-desc">在爱尔兰最长的河流上，与专业向导一同追猎体型巨大的梭子鱼。</div>
+        <div class="card-highlights">
+          <span class="highlight-tag">🐟 梭子鱼</span>
+          <span class="highlight-tag">🏆 纪录级水域</span>
+          <span class="highlight-tag">👥 最多 6 人</span>
+          <span class="highlight-tag">🎣 路亚装备全配</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">
+          <span class="price-amount">€199</span>
+          <span class="price-label">/ 人</span>
+        </div>
+        <div class="card-actions">
+          <a href="#" class="btn-gold-full">立即预订</a>
+          <a href="#" class="btn-ghost-full">了解详情</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 旅行团 3：科克湾深海钓鱼 -->
+    <div class="tour-card" data-type="sea">
+      <div class="card-banner" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&h=400&fit=crop&auto=format'); background-color: #0d3a5c;">
+        <span class="card-duration">全天</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">海钓</div>
+        <div class="card-title">科克湾深海钓鱼</div>
+        <div class="card-location">📍 金塞尔港，科克郡</div>
+        <div class="card-desc">乘坐包船出海，在开阔海域垂钓鲈鱼、波洛克鱼和鲭鱼，体验全天候海钓乐趣。</div>
+        <div class="card-highlights">
+          <span class="highlight-tag">🐟 鲈鱼 &amp; 波洛克</span>
+          <span class="highlight-tag">⛵ 专属包船</span>
+          <span class="highlight-tag">👥 最多 8 人</span>
+          <span class="highlight-tag">🍺 捕捞烹饪体验</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">
+          <span class="price-amount">€149</span>
+          <span class="price-label">/ 人</span>
+        </div>
+        <div class="card-actions">
+          <a href="#" class="btn-gold-full">立即预订</a>
+          <a href="#" class="btn-ghost-full">了解详情</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 旅行团 4：基拉尼湖棕鳟周末 -->
+    <div class="tour-card" data-type="freshwater fly beginner">
+      <div class="card-banner" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop&auto=format'); background-color: #1f3a1a;">
+        <span class="card-duration">2 天</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">淡水钓 · 飞蝇钓</div>
+        <div class="card-title">基拉尼湖棕鳟周末</div>
+        <div class="card-location">📍 基拉尼，凯里郡</div>
+        <div class="card-desc">在壮丽的国家公园美景中，垂钓传奇基拉尼湖里的野生棕鳟，景致与渔获俱佳。</div>
+        <div class="card-highlights">
+          <span class="highlight-tag">🐟 野生棕鳟</span>
+          <span class="highlight-tag">🏞️ 国家公园</span>
+          <span class="highlight-tag">👥 最多 4 人</span>
+          <span class="highlight-tag">⭐ 适合初学者</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">
+          <span class="price-amount">€249</span>
+          <span class="price-label">/ 人</span>
+        </div>
+        <div class="card-actions">
+          <a href="#" class="btn-gold-full">立即预订</a>
+          <a href="#" class="btn-ghost-full">了解详情</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 旅行团 5：多内加尔海钓探险 -->
+    <div class="tour-card" data-type="sea">
+      <div class="card-banner" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&h=400&fit=crop&auto=format'); background-color: #0d2440;">
+        <span class="card-duration">3 天</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">海钓</div>
+        <div class="card-title">多内加尔海钓探险</div>
+        <div class="card-location">📍 多内加尔湾，多内加尔郡</div>
+        <div class="card-desc">在狂野大西洋海岸线上，享受世界级的鲨鱼与鳐鱼垂钓体验，海浪壮阔，渔获丰盛。</div>
+        <div class="card-highlights">
+          <span class="highlight-tag">🦈 鲨鱼 &amp; 鳐鱼</span>
+          <span class="highlight-tag">🌊 狂野大西洋</span>
+          <span class="highlight-tag">👥 最多 6 人</span>
+          <span class="highlight-tag">📸 摄影留念套餐</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">
+          <span class="price-amount">€349</span>
+          <span class="price-label">/ 人</span>
+        </div>
+        <div class="card-actions">
+          <a href="#" class="btn-gold-full">立即预订</a>
+          <a href="#" class="btn-ghost-full">了解详情</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 旅行团 6：飞蝇钓入门课程 -->
+    <div class="tour-card" data-type="fly beginner">
+      <div class="card-banner" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=400&fit=crop&auto=format'); background-color: #2a3e1e;">
+        <span class="card-duration">2 天</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">飞蝇钓 · 初学者</div>
+        <div class="card-title">飞蝇钓入门课程</div>
+        <div class="card-location">📍 巴罗河，卡洛郡</div>
+        <div class="card-desc">由 APGAI 认证教练从零开始教授飞蝇钓技术，两天内掌握完整入门技能。</div>
+        <div class="card-highlights">
+          <span class="highlight-tag">🎓 颁发证书</span>
+          <span class="highlight-tag">🐟 鳟鱼 &amp; 茴鱼</span>
+          <span class="highlight-tag">👥 最多 3 人</span>
+          <span class="highlight-tag">✅ 零基础可报名</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">
+          <span class="price-amount">€179</span>
+          <span class="price-label">/ 人</span>
+        </div>
+        <div class="card-actions">
+          <a href="#" class="btn-gold-full">立即预订</a>
+          <a href="#" class="btn-ghost-full">了解详情</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WHY BOOK WITH US ── -->
+<section class="why-section">
+  <div class="section-header">
+    <div class="section-tag">为什么选择我们</div>
+    <h2 class="section-title">为什么选择 CastIreland？</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h3>专业本地向导</h3>
+      <p>所有向导均持证上岗，拥有 APGAI 认证，拥有 10 年以上爱尔兰顶级水域实战经验。</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📱</div>
+      <h3>自动记录渔获</h3>
+      <p>随团钓获自动同步至您的 CastIreland 鱼类图鉴，永久留存每一次精彩渔获记录。</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h3>专属 XP 加成</h3>
+      <p>跟团渔获获得双倍 XP，加速解锁成就徽章，在全国排行榜上快速攀升。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GUIDE PROFILES ── -->
+<section class="guides-section">
+  <div class="section-header">
+    <div class="section-tag">我们的团队</div>
+    <h2 class="section-title">结识我们的向导</h2>
+  </div>
+  <div class="guides-grid">
+
+    <div class="guide-card">
+      <div class="guide-avatar" style="background: linear-gradient(135deg, #2E8B57, #1a5f40);">
+        SO
+        <span class="guide-avatar-rod">🎣</span>
+      </div>
+      <div class="guide-name">Seamus O'Brien</div>
+      <div class="guide-region">科内马拉 &amp; 戈尔韦</div>
+      <span class="guide-years">从业 15 年</span>
+      <div class="guide-specialty">专长：三文鱼 &amp; 海鳟</div>
+      <div class="guide-stars">⭐⭐⭐⭐⭐</div>
+      <div class="guide-quote">「看着初学者在科内马拉钓上一条野生大西洋三文鱼，那一刻的惊喜与喜悦，永远不会让人厌倦。」</div>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-avatar" style="background: linear-gradient(135deg, #1a6b9a, #0d3a5c);">
+        PM
+        <span class="guide-avatar-rod">🎣</span>
+      </div>
+      <div class="guide-name">Patrick Murphy</div>
+      <div class="guide-region">科克 &amp; 凯里</div>
+      <span class="guide-years">从业 12 年</span>
+      <div class="guide-specialty">专长：海钓</div>
+      <div class="guide-stars">⭐⭐⭐⭐⭐</div>
+      <div class="guide-quote">「金塞尔海域是欧洲最富饶的钓场之一，每一次出海都有机会遭遇一生难忘的大鱼。」</div>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-avatar" style="background: linear-gradient(135deg, #C8952A, #8a6010);">
+        AB
+        <span class="guide-avatar-rod">🎣</span>
+      </div>
+      <div class="guide-name">Aoife Brennan</div>
+      <div class="guide-region">申农河 &amp; 中部湖区</div>
+      <span class="guide-years">从业 8 年</span>
+      <div class="guide-specialty">专长：梭子鱼 &amp; 粗糙鱼类</div>
+      <div class="guide-stars">⭐⭐⭐⭐⭐</div>
+      <div class="guide-quote">「申农河总有意外惊喜。我曾在大家都说无鱼的水域，见证过 30 磅梭子鱼上钩的那一刻。」</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-section">
+  <h2>准备好了吗？立即预订您的钓鱼冒险</h2>
+  <p>7 天前免费取消 · 即时预订确认</p>
+  <div class="cta-actions">
+    <a href="#toursGrid" class="btn-gold-lg">浏览全部旅行团</a>
+    <a href="#" class="btn-ghost-lg">联系向导</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index-zh.html" class="nav-logo" style="justify-content: flex-start;">🎣 CastIreland</a>
+      <p>爱尔兰首屈一指的垂钓社区。记录渔获，发现钓点，与全岛钓友共享精彩时刻。</p>
+    </div>
+    <div class="footer-col">
+      <h4>产品功能</h4>
+      <ul>
+        <li><a href="fish-codex-zh.html">鱼类图鉴</a></li>
+        <li><a href="#">渔获日志</a></li>
+        <li><a href="#">排行榜</a></li>
+        <li><a href="#">钓点地图</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>会员</h4>
+      <ul>
+        <li><a href="membership-zh.html">方案与定价</a></li>
+        <li><a href="#">探索者免费版</a></li>
+        <li><a href="#">专业钓手版</a></li>
+        <li><a href="#">大师钓手版</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>关于我们</h4>
+      <ul>
+        <li><a href="#">品牌故事</a></li>
+        <li><a href="#">向导团队</a></li>
+        <li><a href="#">环境保护</a></li>
+        <li><a href="#">联系我们</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 CastIreland 版权所有</span>
+    <span>隐私政策 · 服务条款</span>
+  </div>
+</footer>
+
+<!-- ── FILTER JS ── -->
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.tour-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.dataset.filter;
+
+      cards.forEach(card => {
+        if (filter === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          const types = card.dataset.type || '';
+          if (types.split(' ').includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

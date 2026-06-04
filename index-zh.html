@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CastIreland · 爱尔兰最大垂钓社区</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #061210;
+    --surface: #0b1c14;
+    --card: #0f2018;
+    --green: #2E8B57;
+    --green-bright: #3CB371;
+    --gold: #C8952A;
+    --gold-bright: #E8B040;
+    --blue: #1a6b9a;
+    --text: #F0EDE8;
+    --text-muted: #8CAE98;
+    --border: rgba(46,139,87,0.18);
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Inter', 'Noto Serif SC', sans-serif;
+    --font-zh: 'Noto Serif SC', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(6,18,16,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    font-family: var(--font-zh);
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    font-family: var(--font-zh);
+  }
+
+  .btn-ghost:hover { border-color: var(--green); color: var(--text); }
+
+  .btn-gold {
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--gold);
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+    font-family: var(--font-zh);
+  }
+
+  .btn-gold:hover { background: var(--gold-bright); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #040f0d 0%, #061210 40%, #071a10 70%, #091f12 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 60%, rgba(26,107,154,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 70% 40%, rgba(46,139,87,0.08) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .wave-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 220px;
+    overflow: hidden;
+    opacity: 0.18;
+  }
+
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 300%;
+    height: 100%;
+  }
+
+  .wave svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .wave-1 { animation: wave-move 10s linear infinite; }
+  .wave-2 { animation: wave-move 14s linear infinite reverse; opacity: 0.6; bottom: -10px; }
+  .wave-3 { animation: wave-move 18s linear infinite; opacity: 0.4; bottom: -20px; }
+
+  @keyframes wave-move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(33.33%); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(200,149,42,0.35);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gold);
+    background: rgba(200,149,42,0.08);
+    margin-bottom: 28px;
+    font-family: var(--font-zh);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-badge::before { content: '🎣'; }
+
+  .hero-title {
+    font-family: var(--font-title);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title span { color: var(--gold-bright); }
+
+  .hero-sub {
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 44px;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 44px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-num {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--font-zh);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: var(--font-zh);
+  }
+
+  .btn-primary:hover { background: var(--gold-bright); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(240,237,232,0.25);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: var(--font-zh);
+  }
+
+  .btn-outline:hover { border-color: var(--green); background: rgba(46,139,87,0.08); }
+
+  /* SECTIONS */
+  section { padding: 96px 0; }
+
+  .section-label {
+    font-family: var(--font-zh);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--green-bright);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    font-family: var(--font-zh);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 56px;
+  }
+
+  .section-header { margin-bottom: 56px; }
+
+  /* CATCH CARDS */
+  .catch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .catch-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .catch-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+  }
+
+  .catch-card:hover { border-color: rgba(46,139,87,0.4); transform: translateY(-3px); }
+
+  .catch-xp {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(200,149,42,0.12);
+    border: 1px solid rgba(200,149,42,0.25);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-bottom: 16px;
+  }
+
+  .catch-fish-zh {
+    font-family: var(--font-zh);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .catch-fish-en {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .catch-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .catch-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.83rem;
+  }
+
+  .catch-meta-key {
+    color: var(--text-muted);
+    font-family: var(--font-zh);
+  }
+
+  .catch-meta-val {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .catch-weight {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--green-bright);
+    margin-bottom: 12px;
+  }
+
+  /* SPOTS */
+  .spots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .spot-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .spot-card:hover { border-color: rgba(46,139,87,0.4); transform: translateY(-3px); }
+
+  .spot-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .spot-thumb-connemara { background-image: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.42)), url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&h=280&fit=crop&auto=format'); background-color: #0d3320; }
+  .spot-thumb-shannon { background-image: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.42)), url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&h=280&fit=crop&auto=format'); background-color: #0a2435; }
+  .spot-thumb-cork { background-image: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.42)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=280&fit=crop&auto=format'); background-color: #111a0d; }
+  .spot-thumb-killarney { background-image: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.42)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=280&fit=crop&auto=format'); background-color: #0c1e14; }
+
+  .spot-body { padding: 20px; }
+
+  .spot-name-zh {
+    font-family: var(--font-zh);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .spot-name-en {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  .spot-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-zh);
+  }
+
+  .tag-green { background: rgba(46,139,87,0.15); color: var(--green-bright); border: 1px solid rgba(46,139,87,0.2); }
+  .tag-blue { background: rgba(26,107,154,0.15); color: #5ab0d8; border: 1px solid rgba(26,107,154,0.2); }
+  .tag-gold { background: rgba(200,149,42,0.12); color: var(--gold-bright); border: 1px solid rgba(200,149,42,0.2); }
+  .tag-red { background: rgba(180,60,60,0.12); color: #e07070; border: 1px solid rgba(180,60,60,0.2); }
+
+  .spot-desc {
+    font-family: var(--font-zh);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* TOURS */
+  .tours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .tour-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tour-card:hover { border-color: rgba(200,149,42,0.35); transform: translateY(-3px); }
+
+  .tour-cover {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .tour-cover-salmon { background-image: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=700&h=360&fit=crop&auto=format'); background-color: #0c2a1a; }
+  .tour-cover-pike { background-image: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=700&h=360&fit=crop&auto=format'); background-color: #091820; }
+  .tour-cover-sea { background-image: linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.52)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=700&h=360&fit=crop&auto=format'); background-color: #0b1e10; }
+
+  .tour-cover-label {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(6,18,16,0.75);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: var(--font-zh);
+  }
+
+  .tour-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+
+  .tour-name {
+    font-family: var(--font-zh);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .tour-price {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 16px;
+  }
+
+  .tour-price span {
+    font-size: 0.85rem;
+    font-family: var(--font-zh);
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .tour-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .tour-highlight {
+    font-family: var(--font-zh);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .tour-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid rgba(200,149,42,0.35);
+    border-radius: 7px;
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: var(--font-zh);
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .tour-btn:hover { background: rgba(200,149,42,0.1); color: var(--gold-bright); }
+
+  /* CODEX */
+  .codex-section { background: var(--surface); }
+
+  .codex-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .codex-inner { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .codex-text .section-sub { margin-bottom: 32px; }
+
+  .codex-count {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  .codex-count-sub {
+    font-family: var(--font-zh);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .codex-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .codex-cell {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .codex-cell.unlocked { border-color: rgba(46,139,87,0.4); }
+  .codex-cell.locked { opacity: 0.5; filter: blur(0.3px); }
+
+  .codex-cell-icon { font-size: 1.6rem; margin-bottom: 8px; }
+
+  .codex-cell-name {
+    font-family: var(--font-zh);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .codex-cell.unlocked .codex-cell-name { color: var(--green-bright); }
+
+  .codex-check {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: var(--green);
+    border-radius: 50%;
+    text-align: center;
+    font-size: 0.65rem;
+    line-height: 16px;
+    margin-top: 6px;
+    color: white;
+  }
+
+  /* LEADERBOARD */
+  .leaderboard-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .lb-row:hover { border-color: rgba(46,139,87,0.35); }
+
+  .lb-row.first {
+    background: linear-gradient(90deg, rgba(200,149,42,0.1) 0%, var(--card) 100%);
+    border-color: rgba(200,149,42,0.3);
+  }
+
+  .lb-rank {
+    width: 32px;
+    text-align: center;
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .lb-row.first .lb-rank { color: var(--gold-bright); }
+
+  .lb-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .lb-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .lb-fish {
+    font-family: var(--font-zh);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .lb-xp {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: right;
+    min-width: 80px;
+  }
+
+  .lb-xp-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-family: var(--font-zh);
+  }
+
+  .lb-more {
+    text-align: center;
+    margin-top: 28px;
+  }
+
+  /* CTA BANNER */
+  .cta-banner {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #0a1e10 0%, #0f2018 50%, #091a10 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .cta-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 16px;
+  }
+
+  .cta-sub {
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 64px 0 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr repeat(3, 1fr);
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 900px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 28px; }
+  }
+
+  .footer-brand-logo {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .footer-brand-desc {
+    font-family: var(--font-zh);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .footer-col-title {
+    font-family: var(--font-zh);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-family: var(--font-zh);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-family: var(--font-zh);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .footer-copy span { color: var(--green-bright); }
+
+  /* DIVIDER */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 2px;
+    margin: 16px 0 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <a href="index-zh.html" class="nav-logo" style="text-decoration:none;">🎣 CastIreland</a>
+    <ul class="nav-links">
+      <li><a href="index-zh.html" class="active">首页</a></li>
+      <li><a href="fish-codex-zh.html">鱼册</a></li>
+      <li><a href="tours-zh.html">旅行团</a></li>
+      <li><a href="membership-zh.html">会员</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="index.html" style="color:var(--text-secondary);text-decoration:none;font-size:0.8rem;font-weight:600;border:1px solid rgba(46,139,87,0.3);padding:4px 10px;border-radius:12px;">EN</a>
+      <a href="membership-zh.html" class="btn-ghost">登录</a>
+      <a href="membership-zh.html" class="btn-gold">免费注册</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wave-wrap">
+    <div class="wave wave-1">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 C240,140 480,20 720,80 C960,140 1200,20 1440,80 L1440,200 L0,200 Z" fill="#1a6b9a"/>
+      </svg>
+    </div>
+    <div class="wave wave-2">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,100 C180,60 360,140 540,100 C720,60 900,140 1080,100 C1260,60 1350,110 1440,100 L1440,200 L0,200 Z" fill="#2E8B57"/>
+      </svg>
+    </div>
+    <div class="wave wave-3">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C300,120 600,30 900,90 C1100,130 1280,50 1440,80 L1440,200 L0,200 Z" fill="#0b1c14"/>
+      </svg>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">爱尔兰最大垂钓社区</div>
+      <h1 class="hero-title">
+        在爱尔兰，每一次<br/>
+        抛竿都是一段<span>传说</span>
+      </h1>
+      <p class="hero-sub">鱼类图鉴 · 成就系统 · 排行榜 · 渔获日志 · 精品旅行团</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">135</div>
+          <div class="stat-label">种鱼类</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">项成就</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">个钓点</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="fish-codex-zh.html" class="btn-primary">开始探索 →</a>
+        <a href="tours-zh.html" class="btn-outline">查看旅行团</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST CATCH -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">社区动态</div>
+      <h2 class="section-title">最新渔获</h2>
+      <p class="section-sub">实时更新的社区渔获记录，看看钓友们今天的战绩</p>
+    </div>
+    <div class="catch-grid">
+      <div class="catch-card">
+        <div class="catch-xp">+120 XP</div>
+        <div class="catch-fish-zh">大西洋鲑鱼</div>
+        <div class="catch-fish-en">Atlantic Salmon</div>
+        <div class="catch-weight">8.4 kg</div>
+        <div class="catch-meta">
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">钓者</span>
+            <span class="catch-meta-val">Patrick O'Brien</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">地点</span>
+            <span class="catch-meta-val">科内马拉</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">时间</span>
+            <span class="catch-meta-val" style="color:var(--text-muted)">2小时前</span>
+          </div>
+        </div>
+      </div>
+      <div class="catch-card">
+        <div class="catch-xp">+95 XP</div>
+        <div class="catch-fish-zh">梭子鱼</div>
+        <div class="catch-fish-en">Pike</div>
+        <div class="catch-weight">6.1 kg</div>
+        <div class="catch-meta">
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">钓者</span>
+            <span class="catch-meta-val">Seamus Flynn</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">地点</span>
+            <span class="catch-meta-val">申农河</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">时间</span>
+            <span class="catch-meta-val" style="color:var(--text-muted)">5小时前</span>
+          </div>
+        </div>
+      </div>
+      <div class="catch-card">
+        <div class="catch-xp">+80 XP</div>
+        <div class="catch-fish-zh">棕鳟</div>
+        <div class="catch-fish-en">Brown Trout</div>
+        <div class="catch-weight">3.7 kg</div>
+        <div class="catch-meta">
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">钓者</span>
+            <span class="catch-meta-val">Aoife Murphy</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">地点</span>
+            <span class="catch-meta-val">基拉尼湖</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">时间</span>
+            <span class="catch-meta-val" style="color:var(--text-muted)">8小时前</span>
+          </div>
+        </div>
+      </div>
+      <div class="catch-card">
+        <div class="catch-xp">+110 XP</div>
+        <div class="catch-fish-zh">鲈鱼</div>
+        <div class="catch-fish-en">Bass</div>
+        <div class="catch-weight">5.2 kg</div>
+        <div class="catch-meta">
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">钓者</span>
+            <span class="catch-meta-val">Ciarán Kelly</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">地点</span>
+            <span class="catch-meta-val">科克港</span>
+          </div>
+          <div class="catch-meta-row">
+            <span class="catch-meta-key">时间</span>
+            <span class="catch-meta-val" style="color:var(--text-muted)">昨天</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTS -->
+<section style="background:var(--surface); padding: 96px 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">精选钓场</div>
+      <h2 class="section-title">爱尔兰热门钓点</h2>
+      <p class="section-sub">从西海岸的大西洋到内陆的湖泊河流，每一处都有独特的垂钓体验</p>
+    </div>
+    <div class="spots-grid">
+      <div class="spot-card">
+        <div class="spot-thumb spot-thumb-connemara"></div>
+        <div class="spot-body">
+          <div class="spot-name-zh">科内马拉</div>
+          <div class="spot-name-en">Connemara</div>
+          <div class="spot-tags">
+            <span class="tag tag-green">28种鱼类</span>
+            <span class="tag tag-blue">中级</span>
+          </div>
+          <div class="spot-desc">爱尔兰西海岸的璀璨明珠，湖泊与河流纵横交织，以大西洋鲑鱼闻名，是资深钓者心目中的圣地。</div>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-thumb spot-thumb-shannon"></div>
+        <div class="spot-body">
+          <div class="spot-name-zh">申农河</div>
+          <div class="spot-name-en">River Shannon</div>
+          <div class="spot-tags">
+            <span class="tag tag-green">42种鱼类</span>
+            <span class="tag tag-gold">初级</span>
+          </div>
+          <div class="spot-desc">爱尔兰最长的河流，平静宽阔的水域孕育着丰富的淡水鱼类，是新手入门的绝佳选择。</div>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-thumb spot-thumb-cork"></div>
+        <div class="spot-body">
+          <div class="spot-name-zh">科克湾</div>
+          <div class="spot-name-en">Cork Bay</div>
+          <div class="spot-tags">
+            <span class="tag tag-green">35种鱼类</span>
+            <span class="tag tag-red">高级</span>
+          </div>
+          <div class="spot-desc">深海钓鱼爱好者的天堂，大西洋涌入带来各种深海鱼类，挑战性十足，渔获惊喜不断。</div>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-thumb spot-thumb-killarney"></div>
+        <div class="spot-body">
+          <div class="spot-name-zh">基拉尼</div>
+          <div class="spot-name-en">Killarney</div>
+          <div class="spot-tags">
+            <span class="tag tag-green">22种鱼类</span>
+            <span class="tag tag-gold">初级</span>
+          </div>
+          <div class="spot-desc">坐落于国家公园之中，湖光山色如画，棕鳟与鲑鱼在此繁衍，垂钓之余尽享自然美景。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">精品行程</div>
+      <h2 class="section-title">精品钓鱼旅行团</h2>
+      <p class="section-sub">专业向导带队，全程安排食宿与装备，只需带上你的热情</p>
+    </div>
+    <div class="tours-grid">
+      <div class="tour-card">
+        <div class="tour-cover tour-cover-salmon">
+          <div class="tour-cover-label">3天2夜</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-name">科内马拉三文鱼之旅</div>
+          <div class="tour-price">€299 <span>/ 人</span></div>
+          <div class="tour-highlights">
+            <div class="tour-highlight">🐟 大西洋鲑鱼专项钓捕</div>
+            <div class="tour-highlight">⭐ 资深本地向导全程带队</div>
+            <div class="tour-highlight">🏡 湖边民宿含早晚餐</div>
+            <div class="tour-highlight">🎣 专业钓具全套提供</div>
+          </div>
+          <a href="tours-zh.html" class="tour-btn">了解详情</a>
+        </div>
+      </div>
+      <div class="tour-card">
+        <div class="tour-cover tour-cover-pike">
+          <div class="tour-cover-label">2天1夜</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-name">申农河梭子鱼专项营</div>
+          <div class="tour-price">€199 <span>/ 人</span></div>
+          <div class="tour-highlights">
+            <div class="tour-highlight">🐊 梭子鱼猎手专属路线</div>
+            <div class="tour-highlight">🚤 河上游船钓鱼体验</div>
+            <div class="tour-highlight">📸 渔获专业摄影记录</div>
+            <div class="tour-highlight">🏨 河畔精品酒店住宿</div>
+          </div>
+          <a href="tours-zh.html" class="tour-btn">了解详情</a>
+        </div>
+      </div>
+      <div class="tour-card">
+        <div class="tour-cover tour-cover-sea">
+          <div class="tour-cover-label">1天</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-name">科克湾深海钓鱼体验</div>
+          <div class="tour-price">€149 <span>/ 人</span></div>
+          <div class="tour-highlights">
+            <div class="tour-highlight">🌊 大西洋深海出海钓鱼</div>
+            <div class="tour-highlight">⚓ 专业渔船及安全装备</div>
+            <div class="tour-highlight">🍽️ 渔获现场烹饪品尝</div>
+            <div class="tour-highlight">🎯 适合各年龄层参与</div>
+          </div>
+          <a href="tours-zh.html" class="tour-btn">了解详情</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODEX -->
+<section class="codex-section">
+  <div class="container">
+    <div class="codex-inner">
+      <div class="codex-text">
+        <div class="section-label">鱼类收集</div>
+        <h2 class="section-title">鱼类图鉴系统</h2>
+        <div class="divider"></div>
+        <div class="codex-count" style="margin-top:24px">135</div>
+        <div class="codex-count-sub">种爱尔兰鱼类等你解锁</div>
+        <p class="section-sub">收集、记录每一次渔获，解锁独家成就与稀有徽章。<br/>积累知识，成为真正的爱尔兰钓鱼达人。</p>
+        <a href="fish-codex-zh.html" class="btn-primary" style="margin-top:4px">开启图鉴之旅</a>
+      </div>
+      <div>
+        <div class="codex-grid">
+          <div class="codex-cell unlocked">
+            <div class="codex-cell-icon">🐟</div>
+            <div class="codex-cell-name">大西洋鲑鱼</div>
+            <div class="codex-check">✓</div>
+          </div>
+          <div class="codex-cell unlocked">
+            <div class="codex-cell-icon">🎣</div>
+            <div class="codex-cell-name">棕鳟</div>
+            <div class="codex-check">✓</div>
+          </div>
+          <div class="codex-cell unlocked">
+            <div class="codex-cell-icon">🐠</div>
+            <div class="codex-cell-name">梭子鱼</div>
+            <div class="codex-check">✓</div>
+          </div>
+          <div class="codex-cell locked">
+            <div class="codex-cell-icon">🔒</div>
+            <div class="codex-cell-name">???</div>
+          </div>
+          <div class="codex-cell locked">
+            <div class="codex-cell-icon">🔒</div>
+            <div class="codex-cell-name">???</div>
+          </div>
+          <div class="codex-cell locked">
+            <div class="codex-cell-icon">🔒</div>
+            <div class="codex-cell-name">???</div>
+          </div>
+        </div>
+        <p style="font-family:var(--font-zh);font-size:0.8rem;color:var(--text-muted);text-align:center;margin-top:18px">3 / 135 已解锁 · 继续钓鱼解锁更多</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section>
+  <div class="container">
+    <div class="section-header" style="text-align:center">
+      <div class="section-label" style="text-align:center">竞技排名</div>
+      <h2 class="section-title">本周排行榜</h2>
+      <p class="section-sub">钓的多，排名高，赢取专属荣誉徽章</p>
+    </div>
+    <div class="leaderboard-wrap">
+      <div class="lb-row first">
+        <div class="lb-rank">🥇</div>
+        <div class="lb-avatar" style="background:rgba(200,149,42,0.22);color:var(--gold-bright)">PO</div>
+        <div>
+          <div class="lb-name">Patrick O'Brien</div>
+          <div class="lb-fish">已钓 32 种鱼</div>
+        </div>
+        <div class="lb-xp">4,280<br/><span class="lb-xp-label">XP</span></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="color:var(--text-muted);font-size:1rem">🥈</div>
+        <div class="lb-avatar" style="background:rgba(46,139,87,0.22);color:#4db87a">SF</div>
+        <div>
+          <div class="lb-name">Seamus Flynn</div>
+          <div class="lb-fish">已钓 28 种鱼</div>
+        </div>
+        <div class="lb-xp">3,740<br/><span class="lb-xp-label">XP</span></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="color:var(--text-muted);font-size:1rem">🥉</div>
+        <div class="lb-avatar" style="background:rgba(26,107,154,0.25);color:#5ba8d4">AM</div>
+        <div>
+          <div class="lb-name">Aoife Murphy</div>
+          <div class="lb-fish">已钓 24 种鱼</div>
+        </div>
+        <div class="lb-xp">3,210<br/><span class="lb-xp-label">XP</span></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="font-size:0.9rem;font-family:var(--font-title);color:var(--text-muted)">4</div>
+        <div class="lb-avatar" style="background:rgba(46,139,87,0.15);color:#4db87a">CK</div>
+        <div>
+          <div class="lb-name">Ciarán Kelly</div>
+          <div class="lb-fish">已钓 19 种鱼</div>
+        </div>
+        <div class="lb-xp">2,680<br/><span class="lb-xp-label">XP</span></div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="font-size:0.9rem;font-family:var(--font-title);color:var(--text-muted)">5</div>
+        <div class="lb-avatar" style="background:rgba(46,139,87,0.15);color:#4db87a">NG</div>
+        <div>
+          <div class="lb-name">Niamh Gallagher</div>
+          <div class="lb-fish">已钓 17 种鱼</div>
+        </div>
+        <div class="lb-xp">2,310<br/><span class="lb-xp-label">XP</span></div>
+      </div>
+      <div class="lb-more">
+        <a href="membership-zh.html" class="btn-outline">查看完整排行榜</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <h2 class="cta-title">加入 CastIreland，开启你的钓鱼冒险</h2>
+    <p class="cta-sub">基础会员免费 · 高级会员解锁全部功能 · 随时取消</p>
+    <a href="membership-zh.html" class="btn-gold" style="padding:16px 40px;font-size:1.05rem">免费注册</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">🎣 CastIreland</div>
+        <div class="footer-brand-desc">爱尔兰最大的垂钓社区平台，<br/>连接每一位热爱自然与钓鱼的人。</div>
+      </div>
+      <div>
+        <div class="footer-col-title">产品</div>
+        <ul class="footer-links">
+          <li><a href="index-zh.html">功能介绍</a></li>
+          <li><a href="fish-codex-zh.html">鱼类图鉴</a></li>
+          <li><a href="membership-zh.html">排行榜</a></li>
+          <li><a href="membership-zh.html">渔获日志</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">会员</div>
+        <ul class="footer-links">
+          <li><a href="membership-zh.html">定价方案</a></li>
+          <li><a href="fish-codex-zh.html">成就系统</a></li>
+          <li><a href="membership-zh.html">积分商城</a></li>
+          <li><a href="membership-zh.html">高级会员</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">旅行团</div>
+        <ul class="footer-links">
+          <li><a href="tours-zh.html">所有旅行团</a></li>
+          <li><a href="tours-zh.html">联系向导</a></li>
+          <li><a href="index-zh.html">关于我们</a></li>
+          <li><a href="membership-zh.html">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 CastIreland. 专为<span>爱尔兰垂钓社区</span>打造。</div>
+      <div class="footer-copy">🇮🇪 Made with love in Ireland</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
