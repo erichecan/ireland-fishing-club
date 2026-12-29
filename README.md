@@ -2,9 +2,9 @@
 
 ![CastIreland lake and fishing line identity graphic](assets/readme/ireland-fishing-hero.svg)
 
-> An Ireland fishing community concept, presented as a bilingual web experience.
+> Explore Ireland’s fishing community, tours, membership, and practical fishing guides.
 
-This repository contains the CastIreland website, with English and Chinese pages for the fishing community concept, membership, tours, and fishing information.
+CastIreland is a bilingual English and Chinese web experience for anglers planning trips and learning about fishing in Ireland.
 
 ## Pages
 
@@ -13,10 +13,6 @@ This repository contains the CastIreland website, with English and Chinese pages
 - Tours: `tours.html` and `tours-zh.html`
 - Fishing guides: `fish-codex.html` and `fish-codex-zh.html`
 
-## Run locally
+## Preview the site
 
 The site is a static HTML experience. Open `index.html` in a browser, or serve the repository with any static web server. The Docker and Nginx configuration is included for containerized hosting.
-
-## 工程方法
-
-我做复杂系统坚持架构先行：先定边界与契约，再用类型检查、单元测试和 CI 持续验证规则；每一步都可检查，最后由人审阅实际结果。
